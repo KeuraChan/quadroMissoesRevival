@@ -1,8 +1,28 @@
-import { alvos } from "./dados_alvos.js";
-import { locais } from "./dados_locais.js";
-import { partesDeMonstros, suprimentosAlquimia } from "./dados_loot.js";
+// =====================================================================
+//  GERADOR DE MISSÕES
+// =====================================================================
+//  Monta uma missão sorteando, nesta ordem:
+//    tipo → dificuldade → alvo (do tier) → local → recompensa
+//
+//  Todos os sorteios usam o "rand" do dia, criado em main.js a partir
+//  da data. Por isso todos os jogadores veem as mesmas missões no mesmo
+//  dia. Mudar a ORDEM dos sorteios (ou a quantidade deles) muda quais
+//  missões aparecem; mudar só os valores das listas, não.
+//
+//  Onde editar cada coisa:
+//    - alvos por tipo e tier ........ js/dados_alvos.js
+//    - locais ....................... js/dados_locais.js
+//    - itens extras (loot) .......... js/dados_loot.js
+//    - dinheiro e bônus ............. js/recompensas.js
+//    - chance de cada dificuldade ... PESO_DIFICULDADE, abaixo
+// =====================================================================
 
-// PRNG
+import { alvos } from "./dados_alvos.js?v=1.2";
+import { locais } from "./dados_locais.js?v=1.2";
+import { calcularRecompensa } from "./recompensas.js?v=1.2";
+
+// Sorteador com semente (mulberry32): a mesma semente sempre gera a
+// mesma sequência de números entre 0 e 1. Não precisa mexer aqui.
 export function mulberry32(a) {
   return function () {
     let t = (a += 0x6d2b79f5);
@@ -12,79 +32,75 @@ export function mulberry32(a) {
   };
 }
 
-function formatarMoedas(valor) {
-  const po = Math.floor(valor / 10);
-  const pp = valor % 10;
+// Tipos de missão possíveis (cada um tem a mesma chance).
+// Os nomes precisam bater com as chaves de dados_alvos.js e recompensas.js.
+const TIPOS = ["resgatar", "matar", "coletar"];
 
-  let resultado = [];
-  if (po > 0) resultado.push(`${po} po`);
-  if (pp > 0) resultado.push(`${pp} pp`);
+// Chance de cada dificuldade: quanto maior o peso, mais vezes ela aparece.
+// A CD mostrada no cartaz é dificuldade + 5, e o prazo em dias é igual
+// à dificuldade. Ex.: dificuldade 3 → CD 8, prazo de 3 dias.
+// Hoje: dificuldade 1 aparece 8 vezes mais que a 15 (peso 8 contra 1).
+const PESO_DIFICULDADE = {
+  1: 8,
+  2: 8,
+  3: 6,
+  4: 6,
+  5: 5,
+  6: 5,
+  7: 4,
+  8: 4,
+  9: 3,
+  10: 3,
+  11: 2,
+  12: 2,
+  13: 2,
+  14: 2,
+  15: 1,
+};
 
-  return resultado.join(", ");
+// Lista com cada dificuldade repetida conforme o peso (sorteio ponderado).
+const SACO_DE_DIFICULDADES = Object.entries(PESO_DIFICULDADE).flatMap(
+  ([dificuldade, peso]) => Array(peso).fill(Number(dificuldade))
+);
+
+// Tiers pela dificuldade (CD = dificuldade + 5). Usados para escolher os
+// alvos, o bônus de recompensa, a cor do selo e os avisos do cartaz.
+//   tier 1 = CD 6–9 | tier 2 = CD 10–13 | tier 3 = CD 14–17 | tier 4 = CD 18–20
+export function tierDaDificuldade(dificuldade) {
+  if (dificuldade <= 4) return 1;
+  if (dificuldade <= 8) return 2;
+  if (dificuldade <= 12) return 3;
+  return 4;
 }
 
+// Sorteia um item de uma lista.
+const sortear = (lista, rand) => lista[Math.floor(rand() * lista.length)];
+
+// Gera uma missão. Retorna:
+//   tipo, alvo, local, dificuldade (1–15), tier (1–4), dias,
+//   ouro (texto, ex. "3 po, 7 pp") e recompensaExtra (texto ou null).
 export function gerarMissao(rand) {
-  const tipos = ["resgatar", "matar", "coletar"];
-  const tipo = tipos[Math.floor(rand() * tipos.length)];
+  const tipo = sortear(TIPOS, rand);
 
-  const alvo = alvos[tipo][Math.floor(rand() * alvos[tipo].length)];
-  const local = locais[Math.floor(rand() * locais.length)];
+  const dificuldade = sortear(SACO_DE_DIFICULDADES, rand);
+  const tier = tierDaDificuldade(dificuldade);
 
-  // 🎯 Dificuldade
-  const dificuldades = [1, 1, 1, 1, 1, 1, 1, 1, 
-                        2, 2, 2, 2, 2, 2, 2, 2,
-                        3, 3, 3, 3, 3, 3,
-                        4, 4, 4, 4, 4, 4,
-                        5, 5, 5, 5, 5,
-                        6, 6, 6, 6, 6,
-                        7, 7, 7, 7,
-                        8, 8, 8, 8,
-                        9, 9, 9,
-                        10, 10, 10,
-                        11, 11,
-                        12, 12,
-                        13, 13,
-                        14, 14,
-                        15];
-  const dificuldade =
-    dificuldades[Math.floor(rand() * dificuldades.length)];
+  const alvo = sortear(alvos[tipo][tier], rand);
+  const local = sortear(locais, rand);
 
+  // Prazo em dias de tempo livre = dificuldade
   const dias = dificuldade;
 
-  // 💰 Recompensas (valor base em prata)
-  let valor = 0;
-  let recompensaExtra = null;
-
-  if (tipo === "matar") {
-    valor = Math.floor(rand() * 10) + 10;
-    recompensaExtra =
-      partesDeMonstros[Math.floor(rand() * partesDeMonstros.length)];
-  }
-
-  if (tipo === "coletar") {
-    valor = Math.floor(rand() * 5) + 5;
-    recompensaExtra =
-      suprimentosAlquimia[Math.floor(rand() * suprimentosAlquimia.length)];
-  }
-
-  if (tipo === "resgatar") {
-    valor = Math.floor(rand() * 20) + 20;
-  }
-
-  // Escala por dias
-  let modificador = dias === 1 ? 1 : dias * 0.9;
-  valor = Math.floor(valor * modificador);
+  const { ouro, recompensaExtra } = calcularRecompensa(tipo, dias, tier, rand);
 
   return {
     tipo,
     alvo,
     local,
     dificuldade,
+    tier,
     dias,
-    ouro: formatarMoedas(valor),
-    recompensaExtra
+    ouro,
+    recompensaExtra,
   };
 }
-
-
-

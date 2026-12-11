@@ -1,86 +1,85 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+  <!--
+    Quadro de Missões — Taverna do Dragão Dormente (Revival Chronicles)
+    Estrutura:
+      css/style.css ........ todo o visual
+      img/bg tavern.jpg .... salão da taverna (fundo desfocado da entrada)
+      js/main.js ........... monta a página e as interações
+      js/gerador.js ........ sorteio das missões
+      js/recompensas.js .... dinheiro, bônus e itens extras
+      js/dados_*.js ........ listas (alvos, locais, loot, frases)
+      js/audio.js .......... música e efeitos sonoros
+      js/versao.js ......... número da versão
+    O "?v=1.2" nos arquivos força o navegador a baixar a versão nova.
+  -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerador de Missões</title>
+  <title>Quadro de Missões — Revival Chronicles</title>
+  <meta name="claude:search" content="Quadro de missões de uma taverna medieval para RPG de mesa. Portas de madeira com um selo de dragão se abrem e revelam um quadro com nove contratos do dia, em papel envelhecido, com CD, recompensa e prazo. Clicar em um contrato o arranca do quadro e o traz para a frente." />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
 
-   <style>
-        body {
-            background-image: url('img/wooden-background.jpg');
-            background-size: cover;
-            color: #fff;
-            font-family: 'Georgia', serif;
-            padding: 20px;
-            font-family: "Permanent Marker", cursive;
-            font-weight: 400;
-            font-style: normal;
-        }
-
-        h1 {
-            width: 100%;
-            text-align: center;
-            color: rgb(255, 199, 96);
-        }
-
-        #missoesContainer {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            /* espaço entre os cards */
-            justify-content: space-between;
-            /* distribui bem os cards */
-        }
-
-        .missao {
-            margin: 0 auto;
-            background: rgba(0, 0, 0, 0.6);
-            background-image: url('https://s.tmimgcdn.com/scr/800x500/331800/vintage-paper-a-graphic-paper-texture-background_331899-original.jpg');
-            padding: 10px;
-            color: black;
-            border-radius: 8px;
-            width: calc(33.333% - 10px);
-            min-width: 200px;
-            /* 3 por linha com espaço entre */
-            box-sizing: border-box;
-            animation: 3s infinite;
-            transition: transform 0.2s ease-in-out;
-            -webkit-box-shadow: 0px 10px 6px -1px rgba(0, 0, 0, 0.75);
-            -moz-box-shadow: 0px 10px 6px -1px rgba(0, 0, 0, 0.75);
-            box-shadow: 0px 10px 6px -1px rgba(0, 0, 0, 0.75);
-
-        }
-
-        .missao:hover {
-            transform: scale(1.1);
-            -webkit-box-shadow: 0px 18px 11px 8px rgba(0, 0, 0, 0.75);
-            -moz-box-shadow: 0px 18px 11px 8px rgba(0, 0, 0, 0.75);
-            box-shadow: 0px 18px 11px 8px rgba(0, 0, 0, 0.75);
-        }
-     </style>
+  <link rel="stylesheet" href="css/style.css?v=1.2" />
 </head>
 
-<body>
+<body class="na-taverna">
 
-  <h1>QUADRO DE MISSÕES — REVIVAL CHRONICLES</h1>
+  <!-- MENU PRINCIPAL: portas da taverna -->
+  <div id="taverna" class="taverna">
+    <div class="taverna-letreiro">
+      <span class="letreiro-sub">Taverna do</span>
+      <span class="letreiro-titulo">Dragão Dormente</span>
+    </div>
 
-  <div id="missoesContainer"></div>
+    <div class="portas">
+      <div class="porta porta-esquerda"><span class="macaneta"></span></div>
+      <div class="porta porta-direita"><span class="macaneta"></span></div>
+    </div>
 
-  <!-- APENAS ISSO -->
-  <script type="module" src="js/main.js"></script>
+    <button id="btnEntrar" class="btn-entrar" type="button">
+      Adentrar a Taverna
+    </button>
+  </div>
 
-  <footer>
-    <p style="font-size:10px; text-align: center;">
-      Caso requisitado ou as informações não estejam disponíveis, recarregue a página com Ctrl + F5 ou limpe o cache do navegador.
-    </p>
-  </footer>
+  <!-- salão da taverna desfocado, visto atrás do quadro durante a entrada -->
+  <div class="fundo-taverna" aria-hidden="true"></div>
 
+  <!-- QUADRO DE MISSÕES -->
+  <main id="quadro" class="quadro">
+    <header class="quadro-cabecalho">
+      <img class="selo-guilda" src="img/selo-guilda.png" alt="Selo da Guilda" width="120" height="120" />
+      <h1>Quadro de Missões</h1>
+      <p class="quadro-sub">Taverna do Dragão Dormente · Revival Chronicles</p>
+      <p id="dataHoje" class="quadro-data"></p>
+    </header>
+
+    <!-- os cartazes são criados pelo js/main.js -->
+    <div id="missoesContainer" class="missoes"></div>
+
+    <footer class="rodape">
+      Se os contratos não aparecerem, recarrega a página (Ctrl + F5).
+    </footer>
+  </main>
+
+  <!-- cartaz arrancado do quadro, em destaque -->
+  <div id="destaque" class="destaque" hidden>
+    <div class="destaque-fundo"></div>
+    <div class="destaque-palco"></div>
+  </div>
+
+  <!-- som: silenciar e volume (canto inferior esquerdo) -->
+  <div class="controle-som">
+    <button id="btnSom" class="btn-som" type="button" aria-pressed="false" title="Ligar ou desligar o som">♪</button>
+    <input id="volume" class="volume" type="range" min="0" max="100" step="1" aria-label="Volume da música" title="Volume da música" />
+  </div>
+  <!-- número da versão (canto inferior direito), vem do js/versao.js -->
+  <a id="versao" class="versao" href="CHANGELOG.md" target="_blank" rel="noopener" title="Ver o registro de mudanças"></a>
+
+  <script type="module" src="js/main.js?v=1.2"></script>
 </body>
 </html>
-
-
-

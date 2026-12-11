@@ -1,0 +1,42 @@
+# Registro de Mudanças — Quadro de Missões
+
+Todas as mudanças importantes do quadro ficam registradas aqui.
+A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
+
+## [1.2] — 2026-12
+
+### Adicionado
+- Menu principal da Taverna do Dragão Dormente: ao abrir o site, as portas se abrem com um clique e a visão aproxima até o quadro.
+- Cada contrato tem um lacre de cera vermelha com o símbolo da guilda e o mesmo símbolo como marca d'água no fundo do papel.
+- Na abertura, o quadro aparece pequeno, numa moldura de madeira escura, com o salão da taverna desfocado ao fundo (`img/bg tavern.jpg`), e a visão aproxima até ele.
+- Selo da Guilda entalhado nas portas (ele se divide quando elas abrem), no topo do quadro e como ícone da aba.
+- Selo de versão no canto inferior direito, com link para este registro.
+- Cada contrato mostra o teste exigido pelas regras off-game (Coleta, Caça e Resgate).
+- Selo de cera com a CD em cada contrato, com cor por faixa de dificuldade (6–9, 10–13, 14–17, 18–20).
+- Data do dia no topo do quadro.
+- Frases de ambientação para cada local e avisos que mudam com o tipo de missão e a faixa de dificuldade (`js/dados_frases.js`).
+- Ao clicar em um contrato, ele é arrancado do quadro (com som de papel) e trazido para a frente; "Devolver ao quadro", clique fora ou Esc o colocam de volta.
+- Música de taverna: ao adentrar a taverna, toca uma das músicas instrumentais da pasta `music/` a partir de um ponto aleatório; ao terminar, entra outra. No canto inferior esquerdo, botão para ligar/desligar o som e controle de volume da música (o volume escolhido fica salvo no navegador).
+
+### Alterado
+- Fontes e textos com estilo medieval (MedievalSharp e IM Fell English).
+- Contratos com nomes por tipo: Resgate, Caça e Coleta.
+- Contratos com tamanhos naturais: cada um tem sua largura e a altura do próprio texto, levemente desalinhados como cartazes pregados à mão; o selo de CD fica no canto, como lacre.
+- O contrato não muda de tamanho ao ser arrancado ou devolvido ao quadro.
+- Layout responsivo: os contratos se reorganizam no celular, em uma coluna.
+- O papel dos contratos é feito só com CSS (antes vinha de uma imagem em outro site, que podia sair do ar).
+- Removido o texto de instruções do topo do quadro.
+- CSS movido para `css/style.css`.
+- Recompensas separadas em `js/recompensas.js` (valor base por tipo, escala por dia, bônus por tier e item extra), com tabela de referência.
+- Comentários explicando o código em todos os arquivos, para facilitar edições futuras.
+- Fundo de madeira agora rola junto com a página, como se descesse pelo quadro; a madeira se repete para baixo, unida por juntas de tábua (`img/wooden-background-tile.jpg`).
+- Arquivos com versão no endereço (`?v=1.2`), para o navegador buscar a versão nova sem precisar limpar o cache.
+
+### Balanceamento
+- Missões divididas em 4 tiers de dificuldade (as mesmas faixas de cor do selo de CD): tier 1 = CD 6–9, tier 2 = CD 10–13, tier 3 = CD 14–17, tier 4 = CD 18–20.
+- Pessoas a resgatar, criaturas a caçar e materiais a coletar agora dependem do tier: de ratos e ervas comuns no tier 1 até jovem dragão, emissário real e raiz de mandrágora no tier 4 (`js/dados_alvos.js`).
+- Recompensas em moedas maiores nas missões difíceis: +15% no tier 3 e +30% no tier 4.
+- Por causa do novo sorteio, as missões de cada dia são diferentes das da versão anterior.
+
+## [1.1 e anteriores]
+- Quadro com 9 missões diárias (Resgatar, Matar e Coletar), sorteadas pela data, com recompensas em po/pp e itens extras.
