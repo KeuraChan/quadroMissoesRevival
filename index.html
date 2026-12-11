@@ -3,84 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerador de Missões</title>
+  <title>Quadro de Missões — Revival Chronicles</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
 
-   <style>
-        body {
-            background-image: url('img/wooden-background.jpg');
-            background-size: cover;
-            color: #fff;
-            font-family: 'Georgia', serif;
-            padding: 20px;
-            font-family: "Permanent Marker", cursive;
-            font-weight: 400;
-            font-style: normal;
-        }
-
-        h1 {
-            width: 100%;
-            text-align: center;
-            color: rgb(255, 199, 96);
-        }
-
-        #missoesContainer {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            /* espaço entre os cards */
-            justify-content: space-between;
-            /* distribui bem os cards */
-        }
-
-        .missao {
-            margin: 0 auto;
-            background: rgba(0, 0, 0, 0.6);
-            background-image: url('https://s.tmimgcdn.com/scr/800x500/331800/vintage-paper-a-graphic-paper-texture-background_331899-original.jpg');
-            padding: 10px;
-            color: black;
-            border-radius: 8px;
-            width: calc(33.333% - 10px);
-            min-width: 200px;
-            /* 3 por linha com espaço entre */
-            box-sizing: border-box;
-            animation: 3s infinite;
-            transition: transform 0.2s ease-in-out;
-            -webkit-box-shadow: 0px 10px 6px -1px rgba(0, 0, 0, 0.75);
-            -moz-box-shadow: 0px 10px 6px -1px rgba(0, 0, 0, 0.75);
-            box-shadow: 0px 10px 6px -1px rgba(0, 0, 0, 0.75);
-
-        }
-
-        .missao:hover {
-            transform: scale(1.1);
-            -webkit-box-shadow: 0px 18px 11px 8px rgba(0, 0, 0, 0.75);
-            -moz-box-shadow: 0px 18px 11px 8px rgba(0, 0, 0, 0.75);
-            box-shadow: 0px 18px 11px 8px rgba(0, 0, 0, 0.75);
-        }
-     </style>
+  <link rel="stylesheet" href="css/style.css?v=1.2" />
 </head>
 
-<body>
+<body class="na-taverna">
 
-  <h1>QUADRO DE MISSÕES — REVIVAL CHRONICLES</h1>
+  <!-- MENU PRINCIPAL: portas da taverna -->
+  <div id="taverna" class="taverna">
+    <div class="taverna-letreiro">
+      <span class="letreiro-sub">Taverna do</span>
+      <span class="letreiro-titulo">Revival Chronicles</span>
+    </div>
 
-  <div id="missoesContainer"></div>
+    <div class="portas">
+      <div class="porta porta-esquerda"><span class="macaneta"></span></div>
+      <div class="porta porta-direita"><span class="macaneta"></span></div>
+    </div>
 
-  <!-- APENAS ISSO -->
-  <script type="module" src="js/main.js"></script>
+    <button id="btnEntrar" class="btn-entrar" type="button">
+      Adentrar a Taverna
+    </button>
+  </div>
 
-  <footer>
-    <p style="font-size:10px; text-align: center;">
-      Caso requisitado ou as informações não estejam disponíveis, recarregue a página com Ctrl + F5 ou limpe o cache do navegador.
-    </p>
-  </footer>
+  <!-- QUADRO DE MISSÕES -->
+  <main id="quadro" class="quadro">
+    <header class="quadro-cabecalho">
+      <h1>Quadro de Missões</h1>
+      <p class="quadro-sub">Revival Chronicles</p>
+      <p id="dataHoje" class="quadro-data"></p>
+    </header>
 
+    <section class="pergaminho-regras">
+      <p>
+        Escolhe um dos contratos abaixo, renovados a cada alvorada. Dedica ao feito
+        os dias indicados de teu tempo livre e, ao fim, prova teu valor com o teste
+        que o contrato exige.
+      </p>
+    </section>
+
+    <div id="missoesContainer" class="missoes"></div>
+
+    <footer class="rodape">
+      Se os contratos não aparecerem, recarrega a página (Ctrl + F5).
+    </footer>
+  </main>
+
+  <a id="versao" class="versao" href="CHANGELOG.md" target="_blank" rel="noopener" title="Ver o registro de mudanças"></a>
+
+  <script type="module" src="js/main.js?v=1.2"></script>
 </body>
 </html>
-
-
-

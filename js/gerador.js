@@ -1,6 +1,6 @@
-import { alvos } from "./dados_alvos.js";
-import { locais } from "./dados_locais.js";
-import { partesDeMonstros, suprimentosAlquimia } from "./dados_loot.js";
+import { alvos } from "./dados_alvos.js?v=1.2";
+import { locais } from "./dados_locais.js?v=1.2";
+import { partesDeMonstros, suprimentosAlquimia } from "./dados_loot.js?v=1.2";
 
 // PRNG
 export function mulberry32(a) {

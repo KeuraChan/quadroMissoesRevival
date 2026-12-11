@@ -1,0 +1,28 @@
+# Registro de Mudanças — Quadro de Missões
+
+Todas as mudanças importantes do quadro ficam registradas aqui.
+A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
+
+## [1.2] — 2026-12
+
+### Adicionado
+- Menu principal: ao abrir o site, as portas da taverna se abrem com um clique e a visão aproxima até o quadro.
+- Selo de versão no canto inferior direito, com link para este registro.
+- Cada contrato mostra o teste exigido pelas regras off-game (Coleta, Caça e Resgate).
+- Selo de cera com a CD em cada contrato, com cor por faixa de dificuldade (6–9, 10–13, 14–17, 18–20).
+- Data do dia no topo do quadro e uma frase de chamado em cada contrato.
+
+### Alterado
+- Fontes e textos com estilo medieval (MedievalSharp e IM Fell English).
+- Contratos com nomes por tipo: Resgate, Caça e Coleta.
+- Layout responsivo: os contratos se reorganizam no celular, em uma coluna.
+- O papel dos contratos é feito só com CSS (antes vinha de uma imagem em outro site, que podia sair do ar).
+- CSS movido para `css/style.css`.
+- Imagem de fundo comprimida (de 1,3 MB para cerca de 400 KB).
+- Arquivos com versão no endereço (`?v=1.2`), para o navegador buscar a versão nova sem precisar limpar o cache.
+
+### Mantido
+- As missões sorteadas e o balanceamento não mudaram: o mesmo dia gera as mesmas missões da versão anterior.
+
+## [1.1 e anteriores]
+- Quadro com 9 missões diárias (Resgatar, Matar e Coletar), sorteadas pela data, com recompensas em po/pp e itens extras.

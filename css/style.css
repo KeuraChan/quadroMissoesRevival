@@ -1,0 +1,489 @@
+/* =========================================================
+   Quadro de Missões — Revival Chronicles
+   ========================================================= */
+
+:root {
+  --madeira-escura: #2b1a0e;
+  --madeira: #5a3a1e;
+  --madeira-clara: #8a5a2e;
+  --ferro: #2a2622;
+  --ouro: #e8b860;
+  --ouro-claro: #ffd98a;
+  --tinta: #2a1a0c;
+  --papel: #efdcae;
+  --papel-escuro: #c9a86a;
+
+  --fonte-titulo: "MedievalSharp", "Georgia", serif;
+  --fonte-texto: "IM Fell English", "Georgia", serif;
+  --fonte-caps: "IM Fell English SC", "Georgia", serif;
+
+  --tempo-portas: 1.4s;
+  --tempo-zoom: 1.6s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #120a04;
+  color: var(--papel);
+  font-family: var(--fonte-texto);
+  overflow-x: hidden;
+}
+
+body.na-taverna {
+  overflow: hidden;
+}
+
+/* =========================================================
+   MENU PRINCIPAL — portas da taverna
+   ========================================================= */
+
+.taverna {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  perspective: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(16px, 4vh, 48px) 16px;
+  /* sem fundo: as portas cobrem a tela e, ao abrir, revelam o quadro atrás */
+  transition: opacity 0.8s ease var(--tempo-portas), visibility 0s linear calc(var(--tempo-portas) + 0.8s);
+}
+
+.taverna.aberta {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.taverna.aberta .taverna-letreiro,
+.taverna.aberta .btn-entrar {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.portas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.porta {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  /* tábuas verticais */
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 100%) 0 0 / 70px 100%,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.25)),
+    repeating-linear-gradient(90deg,
+      #5d3b1c 0 18px, #66421f 18px 30px, #553519 30px 52px, #6a4523 52px 70px);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.7);
+  transition: transform var(--tempo-portas) cubic-bezier(0.6, 0.05, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+/* faixas de ferro */
+.porta::before,
+.porta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background:
+    radial-gradient(circle, #8c8170 0 3px, transparent 4px) 0 50% / 70px 26px repeat-x,
+    linear-gradient(#3a342d, #1e1a16);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+.porta::before { top: 18%; }
+.porta::after  { bottom: 18%; }
+
+.porta-esquerda {
+  transform-origin: left center;
+  border-right: 2px solid #1a0f07;
+}
+
+.porta-direita {
+  transform-origin: right center;
+  border-left: 2px solid #1a0f07;
+}
+
+.macaneta {
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  border: 5px solid #b08a3e;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), inset 0 0 4px rgba(0, 0, 0, 0.6);
+}
+
+.porta-esquerda .macaneta { right: 22px; }
+.porta-direita  .macaneta { left: 22px; }
+
+.taverna.aberta .porta-esquerda { transform: rotateY(-105deg); }
+.taverna.aberta .porta-direita  { transform: rotateY(105deg); }
+
+.taverna-letreiro,
+.btn-entrar {
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.taverna-letreiro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 92vw;
+  padding: 14px clamp(18px, 5vw, 48px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.3)),
+    var(--madeira-escura);
+  border: 4px solid var(--ferro);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(232, 184, 96, 0.35);
+  text-align: center;
+}
+
+.letreiro-sub {
+  font-family: var(--fonte-caps);
+  font-size: clamp(0.9rem, 2.4vw, 1.2rem);
+  letter-spacing: 0.25em;
+  color: var(--papel-escuro);
+}
+
+.letreiro-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8rem, 7vw, 3.6rem);
+  line-height: 1.1;
+  color: var(--ouro);
+  text-shadow: 0 2px 0 #000, 0 0 18px rgba(255, 170, 60, 0.45);
+}
+
+.btn-entrar {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  color: var(--tinta);
+  padding: 14px 32px;
+  border: 3px solid #6b4a12;
+  border-radius: 6px;
+  background: linear-gradient(#ffe2a0, #d9a54a);
+  box-shadow: 0 6px 0 #6b4a12, 0 10px 24px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  animation: chamar 2.4s ease-in-out infinite;
+}
+
+.btn-entrar:hover,
+.btn-entrar:focus-visible {
+  background: linear-gradient(#fff0c8, #e8b860);
+  outline: none;
+}
+
+.btn-entrar:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #6b4a12, 0 6px 16px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes chamar {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.15); }
+}
+
+/* =========================================================
+   QUADRO
+   ========================================================= */
+
+.quadro {
+  min-height: 100vh;
+  padding: clamp(16px, 3vw, 40px) clamp(12px, 3vw, 40px) 70px;
+  background: url("../img/wooden-background.jpg") center / cover fixed, var(--madeira);
+  transform-origin: 50% 30%;
+}
+
+body.na-taverna .quadro {
+  transform: scale(0.55);
+  filter: blur(3px) brightness(0.5);
+}
+
+body.entrando .quadro {
+  transition:
+    transform var(--tempo-zoom) cubic-bezier(0.25, 0.1, 0.2, 1) calc(var(--tempo-portas) * 0.45),
+    filter var(--tempo-zoom) ease calc(var(--tempo-portas) * 0.45);
+}
+
+.quadro-cabecalho {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.quadro-cabecalho h1 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 3.8rem);
+  color: var(--ouro);
+  text-shadow: 0 3px 0 #000, 0 0 16px rgba(0, 0, 0, 0.9);
+}
+
+.quadro-sub {
+  margin: 0;
+  font-family: var(--fonte-caps);
+  letter-spacing: 0.3em;
+  font-size: clamp(0.85rem, 2.4vw, 1.1rem);
+  color: var(--papel);
+  text-shadow: 0 2px 4px #000;
+}
+
+.quadro-data {
+  margin: 6px 0 0;
+  font-style: italic;
+  color: var(--ouro-claro);
+  text-shadow: 0 2px 4px #000;
+}
+
+.pergaminho-regras {
+  max-width: 760px;
+  margin: 0 auto 26px;
+  padding: 12px 20px;
+  color: var(--tinta);
+  font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(120, 80, 30, 0.35) 100%),
+    var(--papel);
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+.pergaminho-regras p {
+  margin: 0;
+}
+
+/* ---------- cartazes de missão ---------- */
+
+.missoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: clamp(18px, 3vw, 32px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.missao {
+  --inclinacao: 0deg;
+  position: relative;
+  padding: 30px 20px 20px;
+  color: var(--tinta);
+  /* papel envelhecido feito só com CSS */
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.35), transparent 45%),
+    radial-gradient(ellipse at 80% 90%, rgba(110, 70, 20, 0.25), transparent 50%),
+    radial-gradient(ellipse at center, transparent 60%, rgba(110, 70, 20, 0.45) 100%),
+    var(--papel);
+  border-radius: 3px 6px 4px 5px;
+  box-shadow: 0 10px 8px -2px rgba(0, 0, 0, 0.75);
+  transform: rotate(var(--inclinacao));
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* prego no topo */
+.missao::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #bfb6a8, #4a443c 70%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.7);
+}
+
+@media (hover: hover) {
+  .missao:hover {
+    transform: rotate(0deg) scale(1.06);
+    box-shadow: 0 20px 14px 4px rgba(0, 0, 0, 0.7);
+    z-index: 1;
+  }
+}
+
+.missao-tipo {
+  margin: 0;
+  font-family: var(--fonte-caps);
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: #7a1f12;
+}
+
+.missao-titulo {
+  margin: 2px 0 6px;
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  text-align: center;
+  padding: 0 44px;
+}
+
+.missao-chamado {
+  margin: 0 0 12px;
+  font-style: italic;
+  text-align: center;
+}
+
+.missao hr {
+  border: 0;
+  height: 1px;
+  margin: 10px 0;
+  background: linear-gradient(90deg, transparent, rgba(60, 35, 10, 0.6), transparent);
+}
+
+.missao dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  font-size: 1.02rem;
+}
+
+.missao dt {
+  font-family: var(--fonte-caps);
+}
+
+.missao dd {
+  margin: 0;
+}
+
+.missao-teste {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  background: rgba(110, 70, 20, 0.12);
+  border-left: 3px solid rgba(122, 31, 18, 0.6);
+}
+
+/* selo de cera com a CD */
+.selo {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  color: #fff3dc;
+  font-family: var(--fonte-titulo);
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+  background: radial-gradient(circle at 35% 30%, var(--cera-clara), var(--cera) 65%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.55), inset 0 0 0 4px rgba(0, 0, 0, 0.15);
+  transform: rotate(-8deg);
+}
+
+.selo small {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+.selo strong {
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.selo.faixa-1 { --cera: #3d6b35; --cera-clara: #6a9a5c; } /* CD 6–9   */
+.selo.faixa-2 { --cera: #2f4f7a; --cera-clara: #5a7fae; } /* CD 10–13 */
+.selo.faixa-3 { --cera: #8a1c14; --cera-clara: #c24a3c; } /* CD 14–17 */
+.selo.faixa-4 { --cera: #2a1236; --cera-clara: #6a3a86; } /* CD 18+    */
+
+.rodape {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--papel);
+  text-shadow: 0 1px 3px #000;
+}
+
+/* ---------- selo de versão ---------- */
+
+.versao {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 20;
+  padding: 4px 10px;
+  font-family: var(--fonte-caps);
+  font-size: 0.85rem;
+  color: var(--ouro-claro);
+  text-decoration: none;
+  background: rgba(20, 12, 5, 0.8);
+  border: 1px solid rgba(232, 184, 96, 0.5);
+  border-radius: 4px;
+}
+
+.versao:hover {
+  color: #fff;
+  border-color: var(--ouro);
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 600px) {
+  .quadro {
+    background-attachment: scroll;
+  }
+
+  .missoes {
+    grid-template-columns: 1fr;
+  }
+
+  .missao {
+    padding: 28px 16px 16px;
+  }
+
+  .missao-titulo {
+    font-size: 1.3rem;
+  }
+
+  .macaneta {
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    border-width: 4px;
+  }
+}
+
+/* ---------- quem prefere menos animação ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tempo-portas: 0.01s;
+    --tempo-zoom: 0.01s;
+  }
+
+  .btn-entrar {
+    animation: none;
+  }
+}
