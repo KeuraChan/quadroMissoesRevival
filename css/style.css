@@ -1,5 +1,15 @@
 /* =========================================================
    Quadro de Missões — Revival Chronicles
+   ---------------------------------------------------------
+   Seções deste arquivo (procure pelos títulos):
+     - variáveis de cor, fonte e tempo das animações (:root)
+     - MENU PRINCIPAL — portas da taverna
+     - QUADRO e cartazes de missão
+     - selos (CD e lacre da guilda)
+     - cartaz em destaque
+     - som, versão, celular e movimento reduzido
+   Para trocar uma cor ou fonte em todo o site, mude a
+   variável em :root.
    ========================================================= */
 
 :root {

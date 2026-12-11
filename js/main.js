@@ -1,9 +1,23 @@
+// =====================================================================
+//  MAIN — monta a página
+// =====================================================================
+//  - Gera as 9 missões do dia e cria um cartaz para cada uma.
+//  - Cuida do cartaz "arrancado" do quadro (clique em uma missão).
+//  - Abre as portas da taverna e inicia a música.
+//  - Liga o controle de volume e o número da versão.
+//
+//  Textos fixos dos cartazes (nome do contrato e teste de cada tipo)
+//  ficam em TIPOS, logo abaixo.
+// =====================================================================
+
 import { mulberry32, gerarMissao } from "./gerador.js?v=1.2";
 import { VERSAO } from "./versao.js?v=1.2";
 import { frasesLocal, fraseLocalPadrao, frasesDificuldade } from "./dados_frases.js?v=1.2";
 import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2";
 
 // Como cada tipo aparece no cartaz e qual teste a regra off-game pede
+// Para cada tipo: título do contrato, rótulo do local e o teste das
+// regras off-game que aparece no quadro "Prova".
 const TIPOS = {
   resgatar: {
     contrato: "Contrato de Resgate",
@@ -26,12 +40,16 @@ const TIPOS = {
   },
 };
 
+// Primeira letra maiúscula: "rato gigante" → "Rato gigante"
 const capitalizar = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
 const sortear = (lista, rand) => lista[Math.floor(rand() * lista.length)];
 
+// Cria o HTML de um cartaz de missão.
+// "enfeite" é um sorteador separado, só para frases, inclinação, largura
+// e giro do lacre; assim mexer na aparência não muda as missões do dia.
 function criarCartaz(missao, enfeite) {
   const info = TIPOS[missao.tipo];
-  const cd = 12 + (missao.dificuldade - 7);
+  const cd = 12 + (missao.dificuldade - 7); // = dificuldade + 5
   const faixa = missao.tier;
 
   const fraseLocal = sortear(frasesLocal[missao.local] || fraseLocalPadrao, enfeite);
@@ -82,6 +100,9 @@ function criarCartaz(missao, enfeite) {
 const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let aberto = null; // { original, copia }
 
+// Animação de ida: do lugar no quadro até o centro da tela,
+// subindo um pouco e girando, como se fosse arrancado do prego.
+// O tamanho não muda em nenhum momento.
 function animarEntre(el, deRect, paraRect, inclinacaoDe, duracao) {
   const dx = deRect.left + deRect.width / 2 - (paraRect.left + paraRect.width / 2);
   const dy = deRect.top + deRect.height / 2 - (paraRect.top + paraRect.height / 2);
@@ -95,6 +116,8 @@ function animarEntre(el, deRect, paraRect, inclinacaoDe, duracao) {
   );
 }
 
+// Clique em um cartaz: toca o som, deixa o lugar vazio no quadro e
+// mostra uma cópia do cartaz na frente, sobre um fundo escuro.
 function abrirCartaz(original) {
   if (aberto) return;
   somArrancar();
@@ -133,6 +156,8 @@ function abrirCartaz(original) {
   fechar.focus({ preventScroll: true });
 }
 
+// Devolve o cartaz: a cópia volta voando até o lugar dele e, no último
+// frame da animação, o original reaparece no quadro e a cópia some.
 function fecharCartaz() {
   if (!aberto) return;
   const { original, copia, fechar } = aberto;
@@ -171,6 +196,8 @@ function fecharCartaz() {
 
 // ---------- menu principal ----------
 
+// Clique em "Adentrar a Taverna": começa a música, abre as portas e
+// aproxima a visão até o quadro (as animações estão no style.css).
 function abrirTaverna() {
   const taverna = document.getElementById("taverna");
   const body = document.body;
@@ -192,10 +219,13 @@ function abrirTaverna() {
   quadro.addEventListener("transitionend", fimDoZoom);
 }
 
+// Ponto de partida: roda quando a página termina de carregar.
 window.onload = () => {
   const container = document.getElementById("missoesContainer");
 
   const hoje = new Date();
+  // Semente do dia no formato DDMMAAAA (ex.: 11122026).
+  // Mesma data = mesmas missões para todo mundo.
   const seed = parseInt(
     `${String(hoje.getDate()).padStart(2, "0")}${String(
       hoje.getMonth() + 1
@@ -208,10 +238,12 @@ window.onload = () => {
   // para não alterar as missões do dia
   const enfeite = mulberry32(seed ^ 0x5eed);
 
+  // Quantidade de missões no quadro
   for (let i = 0; i < 9; i++) {
     container.appendChild(criarCartaz(gerarMissao(rand), enfeite));
   }
 
+  // Abrir um cartaz com clique, Enter ou espaço
   container.addEventListener("click", (e) => {
     const cartaz = e.target.closest(".missao");
     if (cartaz) abrirCartaz(cartaz);
@@ -224,6 +256,7 @@ window.onload = () => {
     }
   });
 
+  // Fechar: clique fora do cartaz ou tecla Esc
   const destaque = document.getElementById("destaque");
   destaque.addEventListener("click", (e) => {
     if (!e.target.closest(".missao-destaque")) fecharCartaz();
@@ -238,6 +271,7 @@ window.onload = () => {
 
   document.getElementById("versao").textContent = `v${VERSAO}`;
 
+  // Botão ♪ (silenciar) e barra de volume da música
   const btnSom = document.getElementById("btnSom");
   btnSom.addEventListener("click", () => {
     const mudo = alternarMudo();

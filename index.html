@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+  <!--
+    Quadro de Missões — Taverna do Dragão Dormente (Revival Chronicles)
+    Estrutura:
+      css/style.css ........ todo o visual
+      js/main.js ........... monta a página e as interações
+      js/gerador.js ........ sorteio das missões
+      js/recompensas.js .... dinheiro, bônus e itens extras
+      js/dados_*.js ........ listas (alvos, locais, loot, frases)
+      js/audio.js .......... música e efeitos sonoros
+      js/versao.js ......... número da versão
+    O "?v=1.2" nos arquivos força o navegador a baixar a versão nova.
+  -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quadro de Missões — Revival Chronicles</title>
@@ -42,7 +54,7 @@
       <p id="dataHoje" class="quadro-data"></p>
     </header>
 
-
+    <!-- os cartazes são criados pelo js/main.js -->
     <div id="missoesContainer" class="missoes"></div>
 
     <footer class="rodape">
@@ -56,10 +68,12 @@
     <div class="destaque-palco"></div>
   </div>
 
+  <!-- som: silenciar e volume (canto inferior esquerdo) -->
   <div class="controle-som">
     <button id="btnSom" class="btn-som" type="button" aria-pressed="false" title="Ligar ou desligar o som">♪</button>
     <input id="volume" class="volume" type="range" min="0" max="100" step="1" aria-label="Volume da música" title="Volume da música" />
   </div>
+  <!-- número da versão (canto inferior direito), vem do js/versao.js -->
   <a id="versao" class="versao" href="CHANGELOG.md" target="_blank" rel="noopener" title="Ver o registro de mudanças"></a>
 
   <script type="module" src="js/main.js?v=1.2"></script>

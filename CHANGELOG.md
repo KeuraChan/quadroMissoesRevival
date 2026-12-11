@@ -26,6 +26,8 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 - O papel dos contratos é feito só com CSS (antes vinha de uma imagem em outro site, que podia sair do ar).
 - Removido o texto de instruções do topo do quadro.
 - CSS movido para `css/style.css`.
+- Recompensas separadas em `js/recompensas.js` (valor base por tipo, escala por dia, bônus por tier e item extra), com tabela de referência.
+- Comentários explicando o código em todos os arquivos, para facilitar edições futuras.
 - Imagem de fundo comprimida (de 1,3 MB para cerca de 400 KB).
 - Arquivos com versão no endereço (`?v=1.2`), para o navegador buscar a versão nova sem precisar limpar o cache.
 

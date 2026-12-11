@@ -1,3 +1,16 @@
+// =====================================================================
+//  ITENS EXTRAS (LOOT)
+// =====================================================================
+//  Listas de onde sai o item bônus das missões (ver js/recompensas.js):
+//    - partesDeMonstros ....... missões de caça
+//    - suprimentosAlquimia .... missões de coleta
+//
+//  A CHANCE de cada item é dada pela quantidade de vezes que ele aparece
+//  na lista. Ex.: um item repetido 4 vezes sai 4 vezes mais que um item
+//  que aparece só 1 vez. Para deixar algo mais raro, apague repetições;
+//  para deixar mais comum, repita a linha.
+// =====================================================================
+
 export const partesDeMonstros = [
   // Itens Comuns (frequente)
   "Couro de criatura",
