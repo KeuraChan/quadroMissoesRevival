@@ -46,6 +46,7 @@ function criarCartaz(missao, enfeite) {
   const inclinacao = (enfeite() * 3 - 1.5).toFixed(2);
   const largura = Math.round(270 + enfeite() * 80); // 270 a 350 px
   const desnivel = Math.round(enfeite() * 18); // pequeno desalinhamento vertical
+  const giroLacre = Math.round(enfeite() * 40 - 20); // lacre carimbado meio torto
 
   const recompensa = missao.recompensaExtra
     ? `${missao.ouro} e ${missao.recompensaExtra}`
@@ -75,6 +76,9 @@ function criarCartaz(missao, enfeite) {
     </dl>
     <p class="missao-aviso faixa-${faixa}">${fraseDificuldade}</p>
     <p class="missao-teste"><strong>Prova:</strong> ${info.teste}</p>
+    <div class="lacre" style="--giro: ${giroLacre}deg" aria-hidden="true">
+      <img src="img/selo-guilda-cera.png" alt="" />
+    </div>
   `;
 
   return div;

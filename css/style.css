@@ -316,6 +316,8 @@ body.entrando .quadro {
   color: var(--tinta);
   /* papel envelhecido feito só com CSS */
   background:
+    /* marca d'água: símbolo da guilda bem fraco no fundo do papel */
+    url("../img/selo-guilda-marca.png") center 55% / 70% auto no-repeat,
     radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.35), transparent 45%),
     radial-gradient(ellipse at 80% 90%, rgba(110, 70, 20, 0.25), transparent 50%),
     radial-gradient(ellipse at center, transparent 60%, rgba(110, 70, 20, 0.45) 100%),
@@ -433,6 +435,50 @@ body.entrando .quadro {
   font-size: 0.95rem;
   background: rgba(110, 70, 20, 0.12);
   border-left: 3px solid rgba(122, 31, 18, 0.6);
+}
+
+/* lacre de cera vermelha com o símbolo da guilda */
+.lacre {
+  position: absolute;
+  right: 14px;
+  bottom: -18px;
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+  background: radial-gradient(circle at 35% 30%, #d2463a, #9a1a12 55%, #6e0f0a 100%);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 5px rgba(0, 0, 0, 0.12),
+    inset 2px 2px 3px rgba(255, 200, 180, 0.35);
+  transform: rotate(var(--giro, 0deg));
+  pointer-events: none;
+}
+
+/* borda escorrida da cera */
+.lacre::before {
+  content: "";
+  position: absolute;
+  inset: -4px -6px -3px -3px;
+  z-index: -1;
+  border-radius: 55% 45% 60% 40% / 45% 60% 40% 55%;
+  background: #8a160f;
+}
+
+.lacre img {
+  width: 76%;
+  height: auto;
+  /* símbolo afundado na cera */
+  filter: drop-shadow(1px 1px 0 rgba(255, 190, 170, 0.7)) drop-shadow(-1px -1px 0 rgba(40, 0, 0, 0.5));
+}
+
+.missao,
+.missao.missao-destaque {
+  /* espaço para o lacre, que fica pendurado na borda de baixo sem cobrir o texto */
+  padding-bottom: 46px;
+  margin-bottom: 14px;
 }
 
 /* selo de cera com a CD */
@@ -658,7 +704,7 @@ body.com-destaque {
   }
 
   .missao {
-    padding: 28px 16px 16px;
+    padding: 28px 16px 46px;
   }
 
   .missao-titulo {

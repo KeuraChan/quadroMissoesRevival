@@ -7,6 +7,7 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 
 ### Adicionado
 - Menu principal da Taverna do Dragão Dormente: ao abrir o site, as portas se abrem com um clique e a visão aproxima até o quadro.
+- Cada contrato tem um lacre de cera vermelha com o símbolo da guilda e o mesmo símbolo como marca d'água no fundo do papel.
 - Selo da Guilda entalhado nas portas (ele se divide quando elas abrem), no topo do quadro e como ícone da aba.
 - Selo de versão no canto inferior direito, com link para este registro.
 - Cada contrato mostra o teste exigido pelas regras off-game (Coleta, Caça e Resgate).
