@@ -6,7 +6,8 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 ## [1.2] — 2026-12
 
 ### Adicionado
-- Menu principal: ao abrir o site, as portas da taverna se abrem com um clique e a visão aproxima até o quadro.
+- Menu principal da Taverna do Dragão Dormente: ao abrir o site, as portas se abrem com um clique e a visão aproxima até o quadro.
+- Selo da Guilda entalhado nas portas (ele se divide quando elas abrem), no topo do quadro e como ícone da aba.
 - Selo de versão no canto inferior direito, com link para este registro.
 - Cada contrato mostra o teste exigido pelas regras off-game (Coleta, Caça e Resgate).
 - Selo de cera com a CD em cada contrato, com cor por faixa de dificuldade (6–9, 10–13, 14–17, 18–20).
