@@ -1,5 +1,7 @@
 import { mulberry32, gerarMissao } from "./gerador.js?v=1.2";
 import { VERSAO } from "./versao.js?v=1.2";
+import { frasesLocal, fraseLocalPadrao, frasesDificuldade } from "./dados_frases.js?v=1.2";
+import { iniciarMusica, alternarMudo, somArrancar } from "./audio.js?v=1.2";
 
 // Como cada tipo aparece no cartaz e qual teste a regra off-game pede
 const TIPOS = {
@@ -9,12 +11,6 @@ const TIPOS = {
     teste:
       "5 testes de perícia, um de cada atributo (For, Des, Int, Sab, Car), " +
       "e 1 salvaguarda de Constituição. Com 4 sucessos ou mais, o resgate é concluído.",
-    chamados: [
-      "Uma família aflita implora por notícias.",
-      "Paga-se pelo retorno são e salvo.",
-      "Cada dia de demora pesa na balança.",
-      "Dizem que ainda há esperança.",
-    ],
   },
   matar: {
     contrato: "Contrato de Caça",
@@ -22,27 +18,16 @@ const TIPOS = {
     teste:
       "1 teste de Sabedoria (Sobrevivência) e 1 teste de ataque, " +
       "armado ou com magia.",
-    chamados: [
-      "Os aldeões já não dormem em paz.",
-      "Paga-se mediante prova da ameaça abatida.",
-      "Que a lâmina ou o feitiço resolvam a questão.",
-      "Os viajantes evitam a estrada por medo.",
-    ],
   },
   coletar: {
     contrato: "Contrato de Coleta",
     onde: "A colher",
     teste: "1 teste de Inteligência (Natureza) ou Sabedoria (Sobrevivência).",
-    chamados: [
-      "O boticário da vila aguarda a encomenda.",
-      "Exigem-se mãos atentas e olhos treinados.",
-      "Paga-se por remessa entregue em bom estado.",
-      "Os estoques do herbanário estão no fim.",
-    ],
   },
 };
 
 const capitalizar = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
+const sortear = (lista, rand) => lista[Math.floor(rand() * lista.length)];
 
 function faixaDaCD(cd) {
   if (cd <= 9) return 1;
@@ -54,7 +39,10 @@ function faixaDaCD(cd) {
 function criarCartaz(missao, enfeite) {
   const info = TIPOS[missao.tipo];
   const cd = 12 + (missao.dificuldade - 7);
-  const chamado = info.chamados[Math.floor(enfeite() * info.chamados.length)];
+  const faixa = faixaDaCD(cd);
+
+  const fraseLocal = sortear(frasesLocal[missao.local] || fraseLocalPadrao, enfeite);
+  const fraseDificuldade = sortear(frasesDificuldade[missao.tipo][faixa - 1], enfeite);
   const inclinacao = (enfeite() * 3 - 1.5).toFixed(2);
 
   const recompensa = missao.recompensaExtra
@@ -63,31 +51,125 @@ function criarCartaz(missao, enfeite) {
 
   const div = document.createElement("article");
   div.className = "missao";
+  div.tabIndex = 0;
+  div.setAttribute("role", "button");
+  div.setAttribute("aria-label", `${info.contrato}: ${missao.alvo}. Abrir contrato`);
   div.style.setProperty("--inclinacao", `${inclinacao}deg`);
 
   div.innerHTML = `
-    <div class="selo faixa-${faixaDaCD(cd)}" title="Classe de Dificuldade">
+    <div class="selo faixa-${faixa}" title="Classe de Dificuldade">
       <small>CD</small><strong>${cd}</strong>
     </div>
     <p class="missao-tipo">${info.contrato}</p>
     <h2 class="missao-titulo">${capitalizar(missao.alvo)}</h2>
-    <p class="missao-chamado">${chamado}</p>
+    <p class="missao-chamado">${fraseLocal}</p>
     <hr />
     <dl>
       <dt>${info.onde}</dt><dd>${missao.local}</dd>
       <dt>Recompensa</dt><dd>${recompensa}</dd>
       <dt>Prazo</dt><dd>${missao.dias} ${missao.dias === 1 ? "dia" : "dias"} de tempo livre</dd>
     </dl>
+    <p class="missao-aviso faixa-${faixa}">${fraseDificuldade}</p>
     <p class="missao-teste"><strong>Prova:</strong> ${info.teste}</p>
   `;
 
   return div;
 }
 
+// ---------- arrancar o cartaz do quadro e trazer para a frente ----------
+
+const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let aberto = null; // { original, copia }
+
+function animarEntre(el, deRect, paraRect, inclinacaoDe, inclinacaoPara, duracao) {
+  const dx = deRect.left + deRect.width / 2 - (paraRect.left + paraRect.width / 2);
+  const dy = deRect.top + deRect.height / 2 - (paraRect.top + paraRect.height / 2);
+  const escala = deRect.width / paraRect.width;
+  return el.animate(
+    [
+      { transform: `translate(${dx}px, ${dy}px) scale(${escala}) rotate(${inclinacaoDe})` },
+      { transform: `translate(${dx * 0.4}px, ${dy * 0.4 - 40}px) scale(${(escala + 1) / 2}) rotate(-4deg)`, offset: 0.35 },
+      { transform: `translate(0, 0) scale(1) rotate(${inclinacaoPara})` },
+    ],
+    { duration: reduzirMovimento ? 1 : duracao, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)" }
+  );
+}
+
+function abrirCartaz(original) {
+  if (aberto) return;
+  somArrancar();
+
+  const destaque = document.getElementById("destaque");
+  const palco = destaque.querySelector(".destaque-palco");
+
+  const copia = original.cloneNode(true);
+  copia.classList.add("missao-destaque");
+  copia.removeAttribute("role");
+  copia.removeAttribute("tabindex");
+  copia.style.removeProperty("--inclinacao");
+
+  const fechar = document.createElement("button");
+  fechar.type = "button";
+  fechar.className = "destaque-fechar";
+  fechar.textContent = "Devolver ao quadro";
+  fechar.addEventListener("click", fecharCartaz);
+  copia.appendChild(fechar);
+
+  palco.appendChild(copia);
+  destaque.hidden = false;
+  document.body.classList.add("com-destaque");
+
+  const deRect = original.getBoundingClientRect();
+  const paraRect = copia.getBoundingClientRect();
+  const inclinacao = getComputedStyle(original).getPropertyValue("--inclinacao").trim() || "0deg";
+  original.classList.add("arrancada");
+
+  animarEntre(copia, deRect, paraRect, inclinacao, "0deg", 650);
+  aberto = { original, copia };
+  fechar.focus({ preventScroll: true });
+}
+
+function fecharCartaz() {
+  if (!aberto) return;
+  const { original, copia } = aberto;
+  aberto = null;
+
+  const destaque = document.getElementById("destaque");
+  destaque.classList.add("saindo");
+
+  const deRect = copia.getBoundingClientRect();
+  const paraRect = original.getBoundingClientRect();
+  const inclinacao = getComputedStyle(original).getPropertyValue("--inclinacao").trim() || "0deg";
+
+  // anima a cópia de volta até o lugar do cartaz no quadro
+  const dx = paraRect.left + paraRect.width / 2 - (deRect.left + deRect.width / 2);
+  const dy = paraRect.top + paraRect.height / 2 - (deRect.top + deRect.height / 2);
+  const escala = paraRect.width / deRect.width;
+  const anim = copia.animate(
+    [
+      { transform: "translate(0, 0) scale(1) rotate(0deg)" },
+      { transform: `translate(${dx}px, ${dy}px) scale(${escala}) rotate(${inclinacao})` },
+    ],
+    { duration: reduzirMovimento ? 1 : 420, easing: "cubic-bezier(0.5, 0, 0.3, 1)", fill: "forwards" }
+  );
+
+  anim.onfinish = () => {
+    original.classList.remove("arrancada");
+    copia.remove();
+    destaque.hidden = true;
+    destaque.classList.remove("saindo");
+    document.body.classList.remove("com-destaque");
+    original.focus({ preventScroll: true });
+  };
+}
+
+// ---------- menu principal ----------
+
 function abrirTaverna() {
   const taverna = document.getElementById("taverna");
   const body = document.body;
 
+  iniciarMusica();
   body.classList.add("entrando");
   // um quadro depois, para a transição do zoom já estar valendo
   requestAnimationFrame(() => {
@@ -116,7 +198,7 @@ window.onload = () => {
 
   // Sorteio das missões: mesma sequência das versões anteriores
   const rand = mulberry32(seed);
-  // Sorteio separado só para enfeites (frase e inclinação do cartaz),
+  // Sorteio separado só para enfeites (frases e inclinação do cartaz),
   // para não alterar as missões do dia
   const enfeite = mulberry32(seed ^ 0x5eed);
 
@@ -124,11 +206,38 @@ window.onload = () => {
     container.appendChild(criarCartaz(gerarMissao(rand), enfeite));
   }
 
+  container.addEventListener("click", (e) => {
+    const cartaz = e.target.closest(".missao");
+    if (cartaz) abrirCartaz(cartaz);
+  });
+  container.addEventListener("keydown", (e) => {
+    const cartaz = e.target.closest(".missao");
+    if (cartaz && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      abrirCartaz(cartaz);
+    }
+  });
+
+  const destaque = document.getElementById("destaque");
+  destaque.addEventListener("click", (e) => {
+    if (!e.target.closest(".missao-destaque")) fecharCartaz();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") fecharCartaz();
+  });
+
   document.getElementById("dataHoje").textContent =
     "Contratos de " +
     hoje.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
 
   document.getElementById("versao").textContent = `v${VERSAO}`;
+
+  const btnSom = document.getElementById("btnSom");
+  btnSom.addEventListener("click", () => {
+    const mudo = alternarMudo();
+    btnSom.textContent = mudo ? "♪ Som desligado" : "♪ Som ligado";
+    btnSom.setAttribute("aria-pressed", String(mudo));
+  });
 
   document.getElementById("btnEntrar").addEventListener("click", abrirTaverna);
 };

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quadro de Missões — Revival Chronicles</title>
+  <meta name="claude:search" content="Quadro de missões de uma taverna medieval para RPG de mesa. Portas de madeira com um selo de dragão se abrem e revelam um quadro com nove contratos do dia, em papel envelhecido, com CD, recompensa e prazo. Clicar em um contrato o arranca do quadro e o traz para a frente." />
   <link rel="icon" type="image/png" href="img/favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,13 +42,6 @@
       <p id="dataHoje" class="quadro-data"></p>
     </header>
 
-    <section class="pergaminho-regras">
-      <p>
-        Escolhe um dos contratos abaixo, renovados a cada alvorada. Dedica ao feito
-        os dias indicados de teu tempo livre e, ao fim, prova teu valor com o teste
-        que o contrato exige.
-      </p>
-    </section>
 
     <div id="missoesContainer" class="missoes"></div>
 
@@ -56,6 +50,12 @@
     </footer>
   </main>
 
+  <!-- cartaz arrancado do quadro, em destaque -->
+  <div id="destaque" class="destaque" hidden>
+    <div class="destaque-palco"></div>
+  </div>
+
+  <button id="btnSom" class="btn-som" type="button" aria-pressed="false">♪ Som ligado</button>
   <a id="versao" class="versao" href="CHANGELOG.md" target="_blank" rel="noopener" title="Ver o registro de mudanças"></a>
 
   <script type="module" src="js/main.js?v=1.2"></script>

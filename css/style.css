@@ -291,24 +291,6 @@ body.entrando .quadro {
   text-shadow: 0 2px 4px #000;
 }
 
-.pergaminho-regras {
-  max-width: 760px;
-  margin: 0 auto 26px;
-  padding: 12px 20px;
-  color: var(--tinta);
-  font-size: clamp(0.95rem, 2.6vw, 1.1rem);
-  text-align: center;
-  background:
-    radial-gradient(ellipse at center, transparent 55%, rgba(120, 80, 30, 0.35) 100%),
-    var(--papel);
-  border-radius: 4px;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
-}
-
-.pergaminho-regras p {
-  margin: 0;
-}
-
 /* ---------- cartazes de missão ---------- */
 
 .missoes {
@@ -334,6 +316,20 @@ body.entrando .quadro {
   box-shadow: 0 10px 8px -2px rgba(0, 0, 0, 0.75);
   transform: rotate(var(--inclinacao));
   transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.missao {
+  cursor: pointer;
+}
+
+.missao:focus-visible {
+  outline: 3px solid var(--ouro-claro);
+  outline-offset: 4px;
+}
+
+/* lugar vazio no quadro enquanto o cartaz está na mão */
+.missao.arrancada {
+  visibility: hidden;
 }
 
 /* prego no topo */
@@ -406,6 +402,22 @@ body.entrando .quadro {
   margin: 0;
 }
 
+.missao-aviso {
+  margin: 10px 0 0;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.missao-aviso::before {
+  content: "⚔ ";
+  font-style: normal;
+}
+
+.missao-aviso.faixa-1 { color: #3d6b35; }
+.missao-aviso.faixa-2 { color: #2f4f7a; }
+.missao-aviso.faixa-3 { color: #8a1c14; }
+.missao-aviso.faixa-4 { color: #4a1d63; font-weight: bold; }
+
 .missao-teste {
   margin: 12px 0 0;
   padding: 8px 10px;
@@ -456,6 +468,105 @@ body.entrando .quadro {
   font-size: 0.8rem;
   color: var(--papel);
   text-shadow: 0 1px 3px #000;
+}
+
+/* ---------- cartaz em destaque ---------- */
+
+.destaque {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 6, 2, 0.72);
+  backdrop-filter: blur(2px);
+  animation: escurecer 0.35s ease both;
+  overflow-y: auto;
+}
+
+.destaque[hidden] {
+  display: none;
+}
+
+.destaque.saindo {
+  animation: clarear 0.42s ease both;
+}
+
+@keyframes escurecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes clarear   { from { opacity: 1; } to { opacity: 0; } }
+
+.destaque-palco {
+  width: min(560px, 100%);
+  margin: auto;
+}
+
+.missao.missao-destaque {
+  cursor: default;
+  font-size: 1.12rem;
+  padding: 36px 28px 24px;
+  transform: none;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.8);
+}
+
+.missao-destaque .missao-titulo {
+  font-size: 1.9rem;
+}
+
+.missao-destaque .selo {
+  width: 66px;
+  height: 66px;
+}
+
+.missao-destaque .selo strong {
+  font-size: 1.7rem;
+}
+
+.destaque-fechar {
+  display: block;
+  margin: 18px auto 0;
+  padding: 10px 22px;
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  color: var(--papel);
+  background: var(--madeira-escura);
+  border: 2px solid #6b4a12;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.destaque-fechar:hover,
+.destaque-fechar:focus-visible {
+  color: var(--ouro-claro);
+  border-color: var(--ouro);
+  outline: none;
+}
+
+body.com-destaque {
+  overflow: hidden;
+}
+
+/* ---------- botão de som ---------- */
+
+.btn-som {
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  z-index: 20;
+  padding: 4px 10px;
+  font-family: var(--fonte-caps);
+  font-size: 0.85rem;
+  color: var(--ouro-claro);
+  background: rgba(20, 12, 5, 0.8);
+  border: 1px solid rgba(232, 184, 96, 0.5);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-som:hover {
+  color: #fff;
+  border-color: var(--ouro);
 }
 
 /* ---------- selo de versão ---------- */

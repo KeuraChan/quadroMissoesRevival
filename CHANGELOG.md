@@ -11,13 +11,17 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 - Selo de versão no canto inferior direito, com link para este registro.
 - Cada contrato mostra o teste exigido pelas regras off-game (Coleta, Caça e Resgate).
 - Selo de cera com a CD em cada contrato, com cor por faixa de dificuldade (6–9, 10–13, 14–17, 18–20).
-- Data do dia no topo do quadro e uma frase de chamado em cada contrato.
+- Data do dia no topo do quadro.
+- Frases de ambientação para cada local e avisos que mudam com o tipo de missão e a faixa de dificuldade (`js/dados_frases.js`).
+- Ao clicar em um contrato, ele é arrancado do quadro (com som de papel) e trazido para a frente; "Devolver ao quadro", clique fora ou Esc o colocam de volta.
+- Música de taverna: ao adentrar a taverna, toca uma das músicas da pasta `music/` a partir de um ponto aleatório; ao terminar, entra outra. Botão de som no canto inferior esquerdo.
 
 ### Alterado
 - Fontes e textos com estilo medieval (MedievalSharp e IM Fell English).
 - Contratos com nomes por tipo: Resgate, Caça e Coleta.
 - Layout responsivo: os contratos se reorganizam no celular, em uma coluna.
 - O papel dos contratos é feito só com CSS (antes vinha de uma imagem em outro site, que podia sair do ar).
+- Removido o texto de instruções do topo do quadro.
 - CSS movido para `css/style.css`.
 - Imagem de fundo comprimida (de 1,3 MB para cerca de 400 KB).
 - Arquivos com versão no endereço (`?v=1.2`), para o navegador buscar a versão nova sem precisar limpar o cache.
