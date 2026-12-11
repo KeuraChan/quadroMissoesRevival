@@ -29,8 +29,11 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 - Imagem de fundo comprimida (de 1,3 MB para cerca de 400 KB).
 - Arquivos com versão no endereço (`?v=1.2`), para o navegador buscar a versão nova sem precisar limpar o cache.
 
-### Mantido
-- As missões sorteadas e o balanceamento não mudaram: o mesmo dia gera as mesmas missões da versão anterior.
+### Balanceamento
+- Missões divididas em 4 tiers de dificuldade (as mesmas faixas de cor do selo de CD): tier 1 = CD 6–9, tier 2 = CD 10–13, tier 3 = CD 14–17, tier 4 = CD 18–20.
+- Pessoas a resgatar, criaturas a caçar e materiais a coletar agora dependem do tier: de ratos e ervas comuns no tier 1 até jovem dragão, emissário real e raiz de mandrágora no tier 4 (`js/dados_alvos.js`).
+- Recompensas em moedas maiores nas missões difíceis: +15% no tier 3 e +30% no tier 4.
+- Por causa do novo sorteio, as missões de cada dia são diferentes das da versão anterior.
 
 ## [1.1 e anteriores]
 - Quadro com 9 missões diárias (Resgatar, Matar e Coletar), sorteadas pela data, com recompensas em po/pp e itens extras.

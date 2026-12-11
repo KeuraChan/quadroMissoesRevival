@@ -12,6 +12,18 @@ export function mulberry32(a) {
   };
 }
 
+// Tiers pela dificuldade (CD = dificuldade + 5):
+// tier 1 = CD 6–9, tier 2 = CD 10–13, tier 3 = CD 14–17, tier 4 = CD 18–20
+export function tierDaDificuldade(dificuldade) {
+  if (dificuldade <= 4) return 1;
+  if (dificuldade <= 8) return 2;
+  if (dificuldade <= 12) return 3;
+  return 4;
+}
+
+// Multiplicador de recompensa por tier
+const BONUS_TIER = { 1: 1, 2: 1, 3: 1.15, 4: 1.3 };
+
 function formatarMoedas(valor) {
   const po = Math.floor(valor / 10);
   const pp = valor % 10;
@@ -26,9 +38,6 @@ function formatarMoedas(valor) {
 export function gerarMissao(rand) {
   const tipos = ["resgatar", "matar", "coletar"];
   const tipo = tipos[Math.floor(rand() * tipos.length)];
-
-  const alvo = alvos[tipo][Math.floor(rand() * alvos[tipo].length)];
-  const local = locais[Math.floor(rand() * locais.length)];
 
   // 🎯 Dificuldade
   const dificuldades = [1, 1, 1, 1, 1, 1, 1, 1, 
@@ -48,6 +57,13 @@ export function gerarMissao(rand) {
                         15];
   const dificuldade =
     dificuldades[Math.floor(rand() * dificuldades.length)];
+
+  // 🏷️ Tier: define quais alvos podem aparecer e o bônus de recompensa
+  const tier = tierDaDificuldade(dificuldade);
+
+  const listaAlvos = alvos[tipo][tier];
+  const alvo = listaAlvos[Math.floor(rand() * listaAlvos.length)];
+  const local = locais[Math.floor(rand() * locais.length)];
 
   const dias = dificuldade;
 
@@ -73,6 +89,8 @@ export function gerarMissao(rand) {
 
   // Escala por dias
   let modificador = dias === 1 ? 1 : dias * 0.9;
+  // Bônus para as missões mais difíceis
+  modificador *= BONUS_TIER[tier];
   valor = Math.floor(valor * modificador);
 
   return {
@@ -80,6 +98,7 @@ export function gerarMissao(rand) {
     alvo,
     local,
     dificuldade,
+    tier,
     dias,
     ouro: formatarMoedas(valor),
     recompensaExtra

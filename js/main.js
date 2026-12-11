@@ -29,17 +29,10 @@ const TIPOS = {
 const capitalizar = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
 const sortear = (lista, rand) => lista[Math.floor(rand() * lista.length)];
 
-function faixaDaCD(cd) {
-  if (cd <= 9) return 1;
-  if (cd <= 13) return 2;
-  if (cd <= 17) return 3;
-  return 4;
-}
-
 function criarCartaz(missao, enfeite) {
   const info = TIPOS[missao.tipo];
   const cd = 12 + (missao.dificuldade - 7);
-  const faixa = faixaDaCD(cd);
+  const faixa = missao.tier;
 
   const fraseLocal = sortear(frasesLocal[missao.local] || fraseLocalPadrao, enfeite);
   const fraseDificuldade = sortear(frasesDificuldade[missao.tipo][faixa - 1], enfeite);
