@@ -252,12 +252,44 @@ body.na-taverna {
      (o arquivo -tile é a madeira + a mesma madeira espelhada, unidas por
      uma junta de tábua, para não aparecer emenda) */
   background: url("../img/wooden-background-tile.jpg") top center / 100% auto repeat-y, var(--madeira);
-  transform-origin: 50% 30%;
+}
+
+/* ---------- sequência de entrada ----------
+   Enquanto as portas abrem, o quadro aparece pequeno, pendurado numa
+   moldura escura, com o salão da taverna desfocado atrás. Depois a
+   visão aproxima (zoom) até o quadro ocupar a tela. */
+
+/* salão da taverna ao fundo, bem desfocado (img/bg tavern.jpg) */
+.fundo-taverna {
+  position: fixed;
+  inset: -60px; /* sobra nas bordas para o desfoque não deixar borda clara */
+  z-index: -1;
+  background: url("../img/bg%20tavern.jpg") center / cover no-repeat, #1a0f07;
+  filter: blur(18px) brightness(0.65) saturate(1.1);
+}
+
+.quadro {
+  position: relative;
+  /* aproxima a partir do centro da primeira tela */
+  transform-origin: 50% 50vh;
+}
+
+/* moldura escura: só aparece enquanto o quadro está pequeno;
+   com o zoom completo ela fica fora da tela */
+body.na-taverna .quadro,
+body.entrando .quadro {
+  box-shadow:
+    0 0 0 16px #1c0e05,
+    0 0 0 20px #5a3d1c,
+    0 0 0 38px #2a1608,
+    0 0 0 40px #120802,
+    0 40px 90px 50px rgba(0, 0, 0, 0.75),
+    inset 0 0 60px rgba(0, 0, 0, 0.6);
 }
 
 body.na-taverna .quadro {
-  transform: scale(0.55);
-  filter: blur(3px) brightness(0.5);
+  transform: scale(0.5);
+  filter: brightness(0.7);
 }
 
 body.entrando .quadro {
