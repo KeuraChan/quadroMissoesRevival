@@ -3,7 +3,6 @@
 // Músicas da pasta /music. Para adicionar outra, coloque o .mp3 lá e inclua o nome aqui.
 const MUSICAS = [
   "music/kaazoom-embers-on-the-flagstone-full-version-medieval-tavern-rpg-music-616112.mp3",
-  "music/kaazoom-whiskey-dust-and-dice-cowboy-tavern-song-rpg-463130.mp3",
   "music/turning_pages-pure-tavern-not-lo-fi-483972.mp3",
 ];
 

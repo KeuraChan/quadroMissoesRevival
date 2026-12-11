@@ -19,6 +19,8 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 ### Alterado
 - Fontes e textos com estilo medieval (MedievalSharp e IM Fell English).
 - Contratos com nomes por tipo: Resgate, Caça e Coleta.
+- Contratos com tamanhos naturais: cada um tem sua largura e a altura do próprio texto, levemente desalinhados como cartazes pregados à mão; o selo de CD fica no canto, como lacre.
+- O contrato não muda de tamanho ao ser arrancado ou devolvido ao quadro.
 - Layout responsivo: os contratos se reorganizam no celular, em uma coluna.
 - O papel dos contratos é feito só com CSS (antes vinha de uma imagem em outro site, que podia sair do ar).
 - Removido o texto de instruções do topo do quadro.

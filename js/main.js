@@ -44,6 +44,8 @@ function criarCartaz(missao, enfeite) {
   const fraseLocal = sortear(frasesLocal[missao.local] || fraseLocalPadrao, enfeite);
   const fraseDificuldade = sortear(frasesDificuldade[missao.tipo][faixa - 1], enfeite);
   const inclinacao = (enfeite() * 3 - 1.5).toFixed(2);
+  const largura = Math.round(270 + enfeite() * 80); // 270 a 350 px
+  const desnivel = Math.round(enfeite() * 18); // pequeno desalinhamento vertical
 
   const recompensa = missao.recompensaExtra
     ? `${missao.ouro} e ${missao.recompensaExtra}`
@@ -55,6 +57,8 @@ function criarCartaz(missao, enfeite) {
   div.setAttribute("role", "button");
   div.setAttribute("aria-label", `${info.contrato}: ${missao.alvo}. Abrir contrato`);
   div.style.setProperty("--inclinacao", `${inclinacao}deg`);
+  div.style.setProperty("--largura", `${largura}px`);
+  div.style.setProperty("--desnivel", `${desnivel}px`);
 
   div.innerHTML = `
     <div class="selo faixa-${faixa}" title="Classe de Dificuldade">
@@ -81,14 +85,14 @@ function criarCartaz(missao, enfeite) {
 const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let aberto = null; // { original, copia }
 
-function animarEntre(el, deRect, paraRect, escala, inclinacaoDe, inclinacaoPara, duracao) {
+function animarEntre(el, deRect, paraRect, inclinacaoDe, duracao) {
   const dx = deRect.left + deRect.width / 2 - (paraRect.left + paraRect.width / 2);
   const dy = deRect.top + deRect.height / 2 - (paraRect.top + paraRect.height / 2);
   return el.animate(
     [
-      { transform: `translate(${dx}px, ${dy}px) scale(${escala}) rotate(${inclinacaoDe})` },
-      { transform: `translate(${dx * 0.4}px, ${dy * 0.4 - 40}px) scale(${(escala + 1) / 2}) rotate(-4deg)`, offset: 0.35 },
-      { transform: `translate(0, 0) scale(1) rotate(${inclinacaoPara})` },
+      { transform: `translate(${dx}px, ${dy}px) rotate(${inclinacaoDe})` },
+      { transform: `translate(${dx * 0.6}px, ${dy * 0.6 - 30}px) rotate(-4deg)`, offset: 0.3 },
+      { transform: "translate(0, 0) rotate(0deg)" },
     ],
     { duration: reduzirMovimento ? 1 : duracao, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)" }
   );
@@ -106,15 +110,18 @@ function abrirCartaz(original) {
   copia.removeAttribute("role");
   copia.removeAttribute("tabindex");
   copia.style.removeProperty("--inclinacao");
+  // mesmo tamanho exato do cartaz no quadro
+  copia.style.width = `${original.offsetWidth}px`;
+  copia.style.flex = "none";
 
   const fechar = document.createElement("button");
   fechar.type = "button";
   fechar.className = "destaque-fechar";
   fechar.textContent = "Devolver ao quadro";
   fechar.addEventListener("click", fecharCartaz);
-  copia.appendChild(fechar);
 
   palco.appendChild(copia);
+  palco.appendChild(fechar);
   destaque.hidden = false;
   document.body.classList.add("com-destaque");
 
@@ -123,33 +130,32 @@ function abrirCartaz(original) {
   const inclinacao = getComputedStyle(original).getPropertyValue("--inclinacao").trim() || "0deg";
   original.classList.add("arrancada");
 
-  // escala pela largura real (sem a inclinação), para casar certinho com o quadro
-  const escala = original.offsetWidth / copia.offsetWidth;
-  animarEntre(copia, deRect, paraRect, escala, inclinacao, "0deg", 650);
-  aberto = { original, copia };
+  animarEntre(copia, deRect, paraRect, inclinacao, 650);
+  fechar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduzirMovimento ? 1 : 400, delay: reduzirMovimento ? 0 : 450, fill: "backwards" });
+  aberto = { original, copia, fechar };
   fechar.focus({ preventScroll: true });
 }
 
 function fecharCartaz() {
   if (!aberto) return;
-  const { original, copia } = aberto;
+  const { original, copia, fechar } = aberto;
   aberto = null;
 
   const destaque = document.getElementById("destaque");
   destaque.classList.add("saindo");
+  fechar.style.visibility = "hidden";
 
   const deRect = copia.getBoundingClientRect();
   const paraRect = original.getBoundingClientRect();
   const inclinacao = getComputedStyle(original).getPropertyValue("--inclinacao").trim() || "0deg";
 
-  // anima a cópia de volta até o lugar do cartaz no quadro
+  // anima a cópia de volta até o lugar do cartaz no quadro (sem mudar de tamanho)
   const dx = paraRect.left + paraRect.width / 2 - (deRect.left + deRect.width / 2);
   const dy = paraRect.top + paraRect.height / 2 - (deRect.top + deRect.height / 2);
-  const escala = original.offsetWidth / copia.offsetWidth;
   const anim = copia.animate(
     [
-      { transform: "translate(0, 0) scale(1) rotate(0deg)" },
-      { transform: `translate(${dx}px, ${dy}px) scale(${escala}) rotate(${inclinacao})` },
+      { transform: "translate(0, 0) rotate(0deg)" },
+      { transform: `translate(${dx}px, ${dy}px) rotate(${inclinacao})` },
     ],
     { duration: reduzirMovimento ? 1 : 420, easing: "cubic-bezier(0.5, 0, 0.3, 1)", fill: "forwards" }
   );
@@ -158,6 +164,7 @@ function fecharCartaz() {
   anim.onfinish = () => {
     original.classList.remove("arrancada");
     copia.remove();
+    fechar.remove();
     destaque.hidden = true;
     destaque.classList.remove("saindo");
     document.body.classList.remove("com-destaque");

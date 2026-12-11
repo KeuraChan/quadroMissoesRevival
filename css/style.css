@@ -293,9 +293,12 @@ body.entrando .quadro {
 
 /* ---------- cartazes de missão ---------- */
 
+/* cartazes com tamanhos naturais: cada um com sua largura e a altura do próprio texto */
 .missoes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
   gap: clamp(18px, 3vw, 32px);
   max-width: 1200px;
   margin: 0 auto;
@@ -303,7 +306,12 @@ body.entrando .quadro {
 
 .missao {
   --inclinacao: 0deg;
+  --largura: 300px;
+  --desnivel: 0px;
   position: relative;
+  flex: 0 1 var(--largura);
+  width: var(--largura);
+  margin-top: var(--desnivel);
   padding: 30px 20px 20px;
   color: var(--tinta);
   /* papel envelhecido feito só com CSS */
@@ -348,7 +356,7 @@ body.entrando .quadro {
 
 @media (hover: hover) {
   .missao:hover {
-    transform: rotate(0deg) scale(1.06);
+    transform: rotate(0deg) translateY(-4px);
     box-shadow: 0 20px 14px 4px rgba(0, 0, 0, 0.7);
     z-index: 1;
   }
@@ -356,6 +364,7 @@ body.entrando .quadro {
 
 .missao-tipo {
   margin: 0;
+  padding: 0 24px;
   font-family: var(--fonte-caps);
   font-size: 0.95rem;
   letter-spacing: 0.2em;
@@ -370,7 +379,7 @@ body.entrando .quadro {
   font-size: 1.45rem;
   line-height: 1.2;
   text-align: center;
-  padding: 0 44px;
+  padding: 0 24px;
 }
 
 .missao-chamado {
@@ -429,8 +438,8 @@ body.entrando .quadro {
 /* selo de cera com a CD */
 .selo {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: -14px;
+  right: -14px;
   width: 54px;
   height: 54px;
   display: flex;
@@ -505,32 +514,20 @@ body.entrando .quadro {
 
 .destaque-palco {
   position: relative;
-  width: min(560px, 100%);
   margin: auto;
+  max-width: 100%;
 }
 
+/* o cartaz em destaque mantém o mesmo tamanho que tinha no quadro */
 .missao.missao-destaque {
   cursor: default;
-  font-size: 1.12rem;
-  padding: 36px 28px 24px;
+  margin-top: 0;
   transform: none;
   box-shadow: 0 30px 50px rgba(0, 0, 0, 0.8);
 }
 
-.missao-destaque .missao-titulo {
-  font-size: 1.9rem;
-}
-
-.missao-destaque .selo {
-  width: 66px;
-  height: 66px;
-}
-
-.missao-destaque .selo strong {
-  font-size: 1.7rem;
-}
-
 .destaque-fechar {
+  position: relative;
   display: block;
   margin: 18px auto 0;
   padding: 10px 22px;
@@ -650,8 +647,14 @@ body.com-destaque {
     background-attachment: scroll;
   }
 
-  .missoes {
-    grid-template-columns: 1fr;
+  .missao {
+    --largura: 100% !important;
+    --desnivel: 0px !important;
+  }
+
+  .selo {
+    top: -10px;
+    right: -6px;
   }
 
   .missao {
