@@ -19,4 +19,12 @@ export const locais = [
   "no cemitério de espadas",
   "no campo de batalha antigo",
 
+  // Locais da própria Cidade Taverna do Dragão Dormente e arredores
+  "nos subterrâneos da taverna",
+  "nas catacumbas sob a cidade",
+  "na mansão esquecida da Pata do Dragão",
+  "perto do Poço dos Sussurros",
+  "além do Portão Verde",
+  "nas rotas do Portão da Espada",
+  "nas Montanhas dos Sussurros",
 ];

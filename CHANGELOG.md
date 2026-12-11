@@ -3,6 +3,16 @@
 Todas as mudanças importantes do quadro ficam registradas aqui.
 A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
 
+## [1.2.1] — 2026-12-11
+
+### Adicionado
+- Contratantes da Cidade Taverna do Dragão Dormente: cada contrato mostra quem o pregou no quadro e o motivo, com assinatura (Amargo, Elkas Mareak, Drake, Goram, Harlan e Elian, Mara, Borin, Orin, Talia, Rurik, Ichi, Lyra, Miranda, Elysia, Kael, o Conselho do Céu Dourado, a guarda dos portões e os moradores da Pata do Dragão). Cada um aparece só nos tipos de missão e tiers que combinam com ele (`js/dados_contratantes.js`).
+- Novos locais na cidade e arredores: subterrâneos da taverna, catacumbas sob a cidade, mansão esquecida da Pata do Dragão, Poço dos Sussurros, além do Portão Verde, rotas do Portão da Espada e Montanhas dos Sussurros.
+- Mais frases: três por local (com referências aos boatos da cidade) e três avisos por tipo e tier.
+
+### Observação
+- Com os locais novos, o local de algumas missões do dia muda; tipo, alvo, CD e recompensa continuam os mesmos.
+
 ## [1.2] — 2026-12
 
 ### Adicionado

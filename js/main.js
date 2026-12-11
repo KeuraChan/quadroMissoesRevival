@@ -10,10 +10,11 @@
 //  ficam em TIPOS, logo abaixo.
 // =====================================================================
 
-import { mulberry32, gerarMissao } from "./gerador.js?v=1.2";
-import { VERSAO } from "./versao.js?v=1.2";
-import { frasesLocal, fraseLocalPadrao, frasesDificuldade } from "./dados_frases.js?v=1.2";
-import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2";
+import { mulberry32, gerarMissao } from "./gerador.js?v=1.2.1";
+import { VERSAO } from "./versao.js?v=1.2.1";
+import { frasesLocal, fraseLocalPadrao, frasesDificuldade } from "./dados_frases.js?v=1.2.1";
+import { contratantes } from "./dados_contratantes.js?v=1.2.1";
+import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2.1";
 
 // Como cada tipo aparece no cartaz e qual teste a regra off-game pede
 // Para cada tipo: título do contrato, rótulo do local e o teste das
@@ -41,6 +42,18 @@ const TIPOS = {
 };
 
 // Primeira letra maiúscula: "rato gigante" → "Rato gigante"
+// Escolhe quem pregou o contrato: alguém que tenha motivos para esse tipo
+// de missão e que costume aparecer nesse tier. Retorna null se ninguém servir.
+function escolherContratante(missao, rand) {
+  const possiveis = contratantes.filter(
+    (c) => c.motivos[missao.tipo] && c.tiers.includes(missao.tier)
+  );
+  if (possiveis.length === 0) return null;
+  const c = sortear(possiveis, rand);
+  const motivo = sortear(c.motivos[missao.tipo], rand).replaceAll("{alvo}", missao.alvo);
+  return { nome: c.nome, titulo: c.titulo, motivo };
+}
+
 const capitalizar = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
 const sortear = (lista, rand) => lista[Math.floor(rand() * lista.length)];
 
@@ -54,6 +67,7 @@ function criarCartaz(missao, enfeite) {
 
   const fraseLocal = sortear(frasesLocal[missao.local] || fraseLocalPadrao, enfeite);
   const fraseDificuldade = sortear(frasesDificuldade[missao.tipo][faixa - 1], enfeite);
+  const contratante = escolherContratante(missao, enfeite);
   const inclinacao = (enfeite() * 3 - 1.5).toFixed(2);
   const largura = Math.round(270 + enfeite() * 80); // 270 a 350 px
   const desnivel = Math.round(enfeite() * 18); // pequeno desalinhamento vertical
@@ -79,6 +93,11 @@ function criarCartaz(missao, enfeite) {
     <p class="missao-tipo">${info.contrato}</p>
     <h2 class="missao-titulo">${capitalizar(missao.alvo)}</h2>
     <p class="missao-chamado">${fraseLocal}</p>
+    ${contratante ? `
+    <blockquote class="missao-pedido">
+      <p>“${contratante.motivo}”</p>
+      <cite>— ${contratante.nome}, ${contratante.titulo}</cite>
+    </blockquote>` : ""}
     <hr />
     <dl>
       <dt>${info.onde}</dt><dd>${missao.local}</dd>
