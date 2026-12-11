@@ -248,7 +248,10 @@ body.na-taverna {
 .quadro {
   min-height: 100vh;
   padding: clamp(16px, 3vw, 40px) clamp(12px, 3vw, 40px) 70px;
-  background: url("../img/wooden-background.jpg") center / cover fixed, var(--madeira);
+  /* madeira que rola junto com a página: a imagem se repete para baixo
+     (o arquivo -tile é a madeira + a mesma madeira espelhada, unidas por
+     uma junta de tábua, para não aparecer emenda) */
+  background: url("../img/wooden-background-tile.jpg") top center / 100% auto repeat-y, var(--madeira);
   transform-origin: 50% 30%;
 }
 
@@ -699,10 +702,6 @@ body.com-destaque {
 /* ---------- celular ---------- */
 
 @media (max-width: 600px) {
-  .quadro {
-    background-attachment: scroll;
-  }
-
   .missao {
     --largura: 100% !important;
     --desnivel: 0px !important;

@@ -28,7 +28,7 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 - CSS movido para `css/style.css`.
 - Recompensas separadas em `js/recompensas.js` (valor base por tipo, escala por dia, bônus por tier e item extra), com tabela de referência.
 - Comentários explicando o código em todos os arquivos, para facilitar edições futuras.
-- Imagem de fundo comprimida (de 1,3 MB para cerca de 400 KB).
+- Fundo de madeira agora rola junto com a página, como se descesse pelo quadro; a madeira se repete para baixo, unida por juntas de tábua (`img/wooden-background-tile.jpg`).
 - Arquivos com versão no endereço (`?v=1.2`), para o navegador buscar a versão nova sem precisar limpar o cache.
 
 ### Balanceamento
