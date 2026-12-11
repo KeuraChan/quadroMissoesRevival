@@ -8,9 +8,19 @@ const MUSICAS = [
   "music/turning_pages-pure-tavern-not-lo-fi-483972.mp3",
 ];
 
-const VOLUME_MUSICA = 0.35;
+// Volume da música (0 a 1), lembrado entre visitas
+const CHAVE_VOLUME = "quadroMissoes.volumeMusica";
+let volumeMusica = 0.35;
+try {
+  const salvo = parseFloat(localStorage.getItem(CHAVE_VOLUME));
+  if (salvo >= 0 && salvo <= 1) volumeMusica = salvo;
+} catch (e) {}
+
+// Volume dos efeitos (papel rasgando), bem mais baixo que a música
+const VOLUME_EFEITOS = 0.22;
 
 let musica = null;
+let idEntrada = null;
 let ultimaFaixa = -1;
 let mudo = false;
 
@@ -49,14 +59,26 @@ function tocarFaixa(pontoAleatorio) {
 
 // Entrada suave do som
 function aumentarVolume() {
-  const alvo = VOLUME_MUSICA;
-  const passo = alvo / 30;
+  clearInterval(idEntrada);
   let n = 0;
-  const id = setInterval(() => {
+  idEntrada = setInterval(() => {
     n++;
-    musica.volume = Math.min(alvo, passo * n);
-    if (n >= 30) clearInterval(id);
+    musica.volume = Math.min(volumeMusica, (volumeMusica / 30) * n);
+    if (n >= 30) clearInterval(idEntrada);
   }, 60);
+}
+
+export function obterVolume() {
+  return volumeMusica;
+}
+
+export function definirVolume(v) {
+  volumeMusica = Math.min(1, Math.max(0, v));
+  clearInterval(idEntrada); // se mexer no volume durante a entrada suave, vale o novo
+  if (musica) musica.volume = volumeMusica;
+  try {
+    localStorage.setItem(CHAVE_VOLUME, String(volumeMusica));
+  } catch (e) {}
 }
 
 // Chamar dentro do clique em "Adentrar a Taverna"
@@ -112,7 +134,7 @@ export function somArrancar() {
     filtro.frequency.exponentialRampToValueAtTime(4200, ctx.currentTime + dur);
 
     const ganho = ctx.createGain();
-    ganho.gain.value = 0.9;
+    ganho.gain.value = VOLUME_EFEITOS;
 
     // "pop" do prego saindo
     const prego = ctx.createOscillator();
@@ -120,7 +142,7 @@ export function somArrancar() {
     prego.type = "triangle";
     prego.frequency.setValueAtTime(900, ctx.currentTime);
     prego.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.06);
-    ganhoPrego.gain.setValueAtTime(0.25, ctx.currentTime);
+    ganhoPrego.gain.setValueAtTime(VOLUME_EFEITOS * 0.3, ctx.currentTime);
     ganhoPrego.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
 
     fonte.connect(filtro).connect(ganho).connect(ctx.destination);

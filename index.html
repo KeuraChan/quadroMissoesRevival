@@ -52,10 +52,14 @@
 
   <!-- cartaz arrancado do quadro, em destaque -->
   <div id="destaque" class="destaque" hidden>
+    <div class="destaque-fundo"></div>
     <div class="destaque-palco"></div>
   </div>
 
-  <button id="btnSom" class="btn-som" type="button" aria-pressed="false">♪ Som ligado</button>
+  <div class="controle-som">
+    <button id="btnSom" class="btn-som" type="button" aria-pressed="false" title="Ligar ou desligar o som">♪</button>
+    <input id="volume" class="volume" type="range" min="0" max="100" step="1" aria-label="Volume da música" title="Volume da música" />
+  </div>
   <a id="versao" class="versao" href="CHANGELOG.md" target="_blank" rel="noopener" title="Ver o registro de mudanças"></a>
 
   <script type="module" src="js/main.js?v=1.2"></script>

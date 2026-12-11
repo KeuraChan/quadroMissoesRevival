@@ -14,7 +14,7 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 - Data do dia no topo do quadro.
 - Frases de ambientação para cada local e avisos que mudam com o tipo de missão e a faixa de dificuldade (`js/dados_frases.js`).
 - Ao clicar em um contrato, ele é arrancado do quadro (com som de papel) e trazido para a frente; "Devolver ao quadro", clique fora ou Esc o colocam de volta.
-- Música de taverna: ao adentrar a taverna, toca uma das músicas da pasta `music/` a partir de um ponto aleatório; ao terminar, entra outra. Botão de som no canto inferior esquerdo.
+- Música de taverna: ao adentrar a taverna, toca uma das músicas da pasta `music/` a partir de um ponto aleatório; ao terminar, entra outra. No canto inferior esquerdo, botão para ligar/desligar o som e controle de volume da música (o volume escolhido fica salvo no navegador).
 
 ### Alterado
 - Fontes e textos com estilo medieval (MedievalSharp e IM Fell English).

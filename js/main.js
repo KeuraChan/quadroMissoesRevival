@@ -1,7 +1,7 @@
 import { mulberry32, gerarMissao } from "./gerador.js?v=1.2";
 import { VERSAO } from "./versao.js?v=1.2";
 import { frasesLocal, fraseLocalPadrao, frasesDificuldade } from "./dados_frases.js?v=1.2";
-import { iniciarMusica, alternarMudo, somArrancar } from "./audio.js?v=1.2";
+import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2";
 
 // Como cada tipo aparece no cartaz e qual teste a regra off-game pede
 const TIPOS = {
@@ -81,10 +81,9 @@ function criarCartaz(missao, enfeite) {
 const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let aberto = null; // { original, copia }
 
-function animarEntre(el, deRect, paraRect, inclinacaoDe, inclinacaoPara, duracao) {
+function animarEntre(el, deRect, paraRect, escala, inclinacaoDe, inclinacaoPara, duracao) {
   const dx = deRect.left + deRect.width / 2 - (paraRect.left + paraRect.width / 2);
   const dy = deRect.top + deRect.height / 2 - (paraRect.top + paraRect.height / 2);
-  const escala = deRect.width / paraRect.width;
   return el.animate(
     [
       { transform: `translate(${dx}px, ${dy}px) scale(${escala}) rotate(${inclinacaoDe})` },
@@ -124,7 +123,9 @@ function abrirCartaz(original) {
   const inclinacao = getComputedStyle(original).getPropertyValue("--inclinacao").trim() || "0deg";
   original.classList.add("arrancada");
 
-  animarEntre(copia, deRect, paraRect, inclinacao, "0deg", 650);
+  // escala pela largura real (sem a inclinação), para casar certinho com o quadro
+  const escala = original.offsetWidth / copia.offsetWidth;
+  animarEntre(copia, deRect, paraRect, escala, inclinacao, "0deg", 650);
   aberto = { original, copia };
   fechar.focus({ preventScroll: true });
 }
@@ -144,7 +145,7 @@ function fecharCartaz() {
   // anima a cópia de volta até o lugar do cartaz no quadro
   const dx = paraRect.left + paraRect.width / 2 - (deRect.left + deRect.width / 2);
   const dy = paraRect.top + paraRect.height / 2 - (deRect.top + deRect.height / 2);
-  const escala = paraRect.width / deRect.width;
+  const escala = original.offsetWidth / copia.offsetWidth;
   const anim = copia.animate(
     [
       { transform: "translate(0, 0) scale(1) rotate(0deg)" },
@@ -153,6 +154,7 @@ function fecharCartaz() {
     { duration: reduzirMovimento ? 1 : 420, easing: "cubic-bezier(0.5, 0, 0.3, 1)", fill: "forwards" }
   );
 
+  // o cartaz volta a aparecer no quadro no mesmo frame em que a cópia some
   anim.onfinish = () => {
     original.classList.remove("arrancada");
     copia.remove();
@@ -235,8 +237,17 @@ window.onload = () => {
   const btnSom = document.getElementById("btnSom");
   btnSom.addEventListener("click", () => {
     const mudo = alternarMudo();
-    btnSom.textContent = mudo ? "♪ Som desligado" : "♪ Som ligado";
+    btnSom.classList.toggle("mudo", mudo);
     btnSom.setAttribute("aria-pressed", String(mudo));
+  });
+
+  const volume = document.getElementById("volume");
+  const pintarVolume = () => volume.style.setProperty("--nivel", `${volume.value}%`);
+  volume.value = Math.round(obterVolume() * 100);
+  pintarVolume();
+  volume.addEventListener("input", () => {
+    definirVolume(volume.value / 100);
+    pintarVolume();
   });
 
   document.getElementById("btnEntrar").addEventListener("click", abrirTaverna);

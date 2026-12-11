@@ -480,9 +480,6 @@ body.entrando .quadro {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(10, 6, 2, 0.72);
-  backdrop-filter: blur(2px);
-  animation: escurecer 0.35s ease both;
   overflow-y: auto;
 }
 
@@ -490,7 +487,16 @@ body.entrando .quadro {
   display: none;
 }
 
-.destaque.saindo {
+/* só o fundo escurece e clareia; o cartaz não some durante a volta */
+.destaque-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 6, 2, 0.72);
+  backdrop-filter: blur(2px);
+  animation: escurecer 0.35s ease both;
+}
+
+.destaque.saindo .destaque-fundo {
   animation: clarear 0.42s ease both;
 }
 
@@ -498,6 +504,7 @@ body.entrando .quadro {
 @keyframes clarear   { from { opacity: 1; } to { opacity: 0; } }
 
 .destaque-palco {
+  position: relative;
   width: min(560px, 100%);
   margin: auto;
 }
@@ -547,26 +554,71 @@ body.com-destaque {
   overflow: hidden;
 }
 
-/* ---------- botão de som ---------- */
+/* ---------- som: ligar/desligar e volume ---------- */
 
-.btn-som {
+.controle-som {
   position: fixed;
   left: 10px;
   bottom: 10px;
   z-index: 20;
-  padding: 4px 10px;
-  font-family: var(--fonte-caps);
-  font-size: 0.85rem;
-  color: var(--ouro-claro);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
   background: rgba(20, 12, 5, 0.8);
   border: 1px solid rgba(232, 184, 96, 0.5);
   border-radius: 4px;
+}
+
+.btn-som {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--ouro-claro);
+  background: transparent;
+  border: 0;
   cursor: pointer;
 }
 
-.btn-som:hover {
-  color: #fff;
-  border-color: var(--ouro);
+.btn-som.mudo {
+  color: #8a7a60;
+  text-decoration: line-through;
+}
+
+.volume {
+  --nivel: 35%;
+  width: 110px;
+  height: 6px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(90deg, var(--ouro) var(--nivel), #4a3a28 var(--nivel));
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ouro-claro);
+  border: 2px solid #6b4a12;
+}
+
+.volume::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ouro-claro);
+  border: 2px solid #6b4a12;
+}
+
+.volume:focus-visible {
+  outline: 2px solid var(--ouro-claro);
+  outline-offset: 4px;
 }
 
 /* ---------- selo de versão ---------- */
