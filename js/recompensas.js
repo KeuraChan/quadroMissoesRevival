@@ -3,7 +3,7 @@
 // =====================================================================
 //
 //  Este é o arquivo para ajustar o balanceamento das recompensas.
-//  Os itens extras (partes de monstros e ingredientes) ficam em
+//  Os itens extras (consumíveis de caça, gemas/arte de resgate e ingredientes) ficam em
 //  js/dados_loot.js; aqui só se escolhe QUAL lista cada tipo usa.
 //
 //  MOEDAS
@@ -36,13 +36,15 @@
 //  (ou tirá-lo) muda o sorteio das missões seguintes daquele dia.
 // =====================================================================
 
-import { partesDeMonstros, suprimentosAlquimia } from "./dados_loot.js?v=1.2.1";
+import { lootCaca, lootResgate, suprimentosAlquimia } from "./dados_loot.js?v=1.2.1";
 
 // Valor base de cada tipo de missão, em pp (o sorteio inclui min e max).
 // itemExtra: lista de dados_loot.js de onde sai o item bônus, ou null para nenhum.
+//   Pode ser uma lista única ou um objeto com uma lista por tier ({1:[...],...}).
+// chanceItem: chance de a missão trazer o item (1 = sempre, 0.5 = metade).
 export const RECOMPENSA_BASE = {
-  resgatar: { min: 20, max: 39, itemExtra: null },
-  matar: { min: 10, max: 19, itemExtra: partesDeMonstros },
+  resgatar: { min: 20, max: 39, itemExtra: lootResgate, chanceItem: 0.5 },
+  matar: { min: 10, max: 19, itemExtra: lootCaca },
   coletar: { min: 5, max: 9, itemExtra: suprimentosAlquimia },
 };
 
@@ -70,9 +72,14 @@ export function calcularRecompensa(tipo, dificuldade, tier, rand) {
   let valor = Math.floor(rand() * (base.max - base.min + 1)) + base.min;
 
   // 5. item extra (sorteado aqui para manter a ordem dos sorteios)
-  const recompensaExtra = base.itemExtra
-    ? base.itemExtra[Math.floor(rand() * base.itemExtra.length)]
-    : null;
+  let recompensaExtra = null;
+  if (base.itemExtra) {
+    const lista = Array.isArray(base.itemExtra) ? base.itemExtra : base.itemExtra[tier];
+    const item = lista[Math.floor(rand() * lista.length)];
+    const chance = base.chanceItem ?? 1;
+    // a chance só é sorteada quando é menor que 1 (mantém a ordem dos sorteios)
+    if (chance >= 1 || rand() < chance) recompensaExtra = item;
+  }
 
   // 2 e 3. multiplicadores de dificuldade e de tier
   let modificador = dificuldade === 1 ? 1 : dificuldade * ESCALA_POR_DIA;
