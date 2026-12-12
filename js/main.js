@@ -13,7 +13,7 @@
 import { mulberry32, gerarMissao } from "./gerador.js?v=1.2.1";
 import { VERSAO } from "./versao.js?v=1.2.1";
 import { frasesLocal, fraseLocalPadrao, frasesDificuldade } from "./dados_frases.js?v=1.2.1";
-import { contratantes, habitantes, motivosHabitantes } from "./dados_contratantes.js?v=1.2.1";
+import { contratantes, habitantes, descricoesHabitantes } from "./dados_contratantes.js?v=1.2.1";
 import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2.1";
 
 // Como cada tipo aparece no cartaz e qual teste a regra off-game pede
@@ -42,34 +42,26 @@ const TIPOS = {
 };
 
 // Primeira letra maiúscula: "rato gigante" → "Rato gigante"
-// Escolhe quem pregou o contrato:
+// Escolhe a descrição curta do pedido (quem pediu e por quê):
 //  - nos tiers 1 a 3, em cerca de metade das vezes é um habitante comum;
-//  - senão, alguém da lista de contratantes que tenha motivos para esse
-//    tipo de missão e que costume aparecer nesse tier.
-function escolherContratante(missao, rand) {
-  let nome, titulo, motivo;
-
+//  - senão, alguém da lista de contratantes que tenha descrições para
+//    esse tipo de missão e que costume aparecer nesse tier.
+function escolherPedido(missao, rand) {
   const possiveis = contratantes.filter(
-    (c) => c.motivos[missao.tipo] && c.tiers.includes(missao.tier)
+    (c) => c.descricoes[missao.tipo] && c.tiers.includes(missao.tier)
   );
   const usarHabitante = missao.tier <= 3 && rand() < 0.5;
 
+  let frase;
   if (usarHabitante || possiveis.length === 0) {
-    const h = sortear(habitantes, rand);
-    nome = h.nome;
-    titulo = h.titulo;
-    motivo = sortear(motivosHabitantes[missao.tipo], rand);
+    const nome = sortear(habitantes, rand);
+    frase = sortear(descricoesHabitantes[missao.tipo], rand).replaceAll("{nome}", nome);
   } else {
     const c = sortear(possiveis, rand);
-    nome = c.nome;
-    titulo = c.titulo;
-    motivo = sortear(c.motivos[missao.tipo], rand);
+    frase = sortear(c.descricoes[missao.tipo], rand);
   }
 
-  return {
-    motivo: motivo.replaceAll("{alvo}", missao.alvo),
-    assinatura: titulo ? `${nome}, ${titulo}` : nome,
-  };
+  return frase.replaceAll("{alvo}", missao.alvo);
 }
 
 const capitalizar = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
@@ -85,7 +77,7 @@ function criarCartaz(missao, enfeite) {
 
   const fraseLocal = sortear(frasesLocal[missao.local] || fraseLocalPadrao, enfeite);
   const fraseDificuldade = sortear(frasesDificuldade[missao.tipo][faixa - 1], enfeite);
-  const contratante = escolherContratante(missao, enfeite);
+  const pedido = escolherPedido(missao, enfeite);
   const inclinacao = (enfeite() * 3 - 1.5).toFixed(2);
   const largura = Math.round(270 + enfeite() * 80); // 270 a 350 px
   const desnivel = Math.round(enfeite() * 18); // pequeno desalinhamento vertical
@@ -111,11 +103,7 @@ function criarCartaz(missao, enfeite) {
     <p class="missao-tipo">${info.contrato}</p>
     <h2 class="missao-titulo">${capitalizar(missao.alvo)}</h2>
     <p class="missao-chamado">${fraseLocal}</p>
-    ${contratante ? `
-    <blockquote class="missao-pedido">
-      <p>“${contratante.motivo}”</p>
-      <cite>— ${contratante.assinatura}</cite>
-    </blockquote>` : ""}
+    <p class="missao-pedido">${pedido}</p>
     <hr />
     <dl>
       <dt>${info.onde}</dt><dd>${missao.local}</dd>

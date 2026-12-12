@@ -1,234 +1,210 @@
 // =====================================================================
-//  CONTRATANTES — quem pregou o contrato no quadro e por quê
+//  CONTRATANTES — quem pediu o serviço e por quê
 // =====================================================================
 //  Baseado no material da Cidade Taverna do Dragão Dormente.
+//  Cada contrato mostra UMA frase curta de descrição, citando quem pediu.
+//  Ex.: "Um ajudante de Orin foi colher ervas e não retornou."
+//  Mantenha as frases curtas (uma linha, se possível) para o cartaz
+//  não crescer demais.
 //
 //  Cada contratante tem:
-//    nome ....... como aparece na assinatura do cartaz
-//    titulo ..... quem é / onde trabalha
-//    tiers ...... em quais tiers ele costuma pregar contratos (1 a 4)
-//    motivos .... frases por tipo de missão (resgatar, matar, coletar).
-//                 Só aparece em missões dos tipos que tiverem frases aqui.
+//    nome ......... só para organização (não aparece sozinho no cartaz)
+//    tiers ........ em quais tiers ele costuma pedir serviços (1 a 4)
+//    descricoes ... frases por tipo de missão (resgatar, matar, coletar).
+//                   Só aparece em missões dos tipos que tiverem frases.
 //
-//  Nas frases de "coletar", {alvo} é trocado pelo material pedido
-//  (ex.: "Preciso de {alvo}" → "Preciso de raiz de mandrágora").
+//  Nas frases, {alvo} é trocado pelo alvo da missão
+//  (ex.: "Orin precisa de {alvo}" → "Orin precisa de raiz de mandrágora").
+//  Cuidado: {alvo} vem sem artigo, então funciona melhor em coletas.
 //
 //  O sorteio do contratante não muda as missões do dia: ele usa o
 //  sorteador de enfeites (o mesmo das frases e da inclinação).
-//
-//  Para adicionar alguém, copie um bloco { ... } e ajuste.
 // =====================================================================
 
 export const contratantes = [
-  // ---------- Guilda e Taverna (Distrito Coração do Dragão) ----------
+  // ---------- Guilda e Taverna ----------
   {
     nome: "Amargo",
-    titulo: "Mestre da Guilda Revival Chronicles",
     tiers: [3, 4],
-    motivos: {
+    descricoes: {
       matar: [
-        "Sem conversa. Matem a coisa e tragam prova.",
-        "A guilda não tolera ameaças às rotas da cidade. Resolvam.",
-        "Já perdi gente boa para isso. Não quero perder mais.",
+        "Contrato oficial da guilda, assinado por Amargo.",
+        "Amargo quer a ameaça eliminada. Sem desculpas.",
       ],
       resgatar: [
-        "Um dos nossos não voltou. A guilda não abandona os seus.",
-        "Tragam de volta. Com vida, de preferência.",
+        "Um membro da guilda não voltou. Amargo exige o resgate.",
       ],
     },
   },
   {
     nome: "Elkas Mareak",
-    titulo: "taberneiro da Taverna do Dragão Dormente",
     tiers: [1, 2, 3],
-    motivos: {
+    descricoes: {
       matar: [
-        "Meus fornecedores têm medo de cruzar o caminho. Sem eles, sem cerveja!",
-        "Um cliente fiel foi atacado voltando para casa. A primeira rodada é por minha conta.",
+        "Os fornecedores de Elkas têm medo de pegar a estrada.",
+        "Um cliente de Elkas foi atacado voltando para casa.",
       ],
       coletar: [
-        "Preciso de {alvo} para o novo licor da casa. Segredo de taberneiro!",
-        "O cozinheiro jura que o ensopado fica melhor com {alvo}. Vamos ver.",
+        "Elkas precisa de {alvo} para o novo licor da casa.",
       ],
       resgatar: [
-        "Um dos meus ajudantes de cozinha sumiu. Não costuma faltar sem avisar.",
-        "Um hóspede saiu cedo e não voltou para pagar o quarto. Nem para buscar as coisas.",
+        "Um ajudante da cozinha de Elkas sumiu sem avisar.",
+        "Um hóspede da taverna saiu cedo e não voltou.",
       ],
     },
   },
   {
     nome: "Drake",
-    titulo: "guerreiro de elite da guilda",
     tiers: [3, 4],
-    motivos: {
+    descricoes: {
       matar: [
-        "Eu mesmo iria, mas a guilda me quer nos muros. Façam valer o nome da Revival Chronicles.",
-        "Enfrentei uma dessas uma vez. Levem escudos. E coragem.",
+        "Drake indicou este contrato aos mais corajosos.",
       ],
     },
   },
 
-  // ---------- Comércio (Distrito Espada Alta) ----------
+  // ---------- Comércio ----------
   {
     nome: "Goram",
-    titulo: "ferreiro da Forja do Dragão",
     tiers: [1, 2, 3, 4],
-    motivos: {
+    descricoes: {
       matar: [
-        "Essas pestes estão assustando os carroceiros que trazem meu ferro.",
-        "Tragam as partes mais duras da criatura. Quero testar no fogo.",
+        "A ameaça assusta os carroceiros que trazem o ferro de Goram.",
       ],
       coletar: [
-        "Preciso de {alvo} para temperar uma lâmina nova. E nada de material porco.",
+        "Goram precisa de {alvo} para temperar uma lâmina.",
       ],
       resgatar: [
-        "Meu aprendiz foi buscar carvão e não voltou. Moleque teimoso.",
+        "O aprendiz de Goram foi buscar carvão e não voltou.",
       ],
     },
   },
   {
     nome: "Harlan e Elian",
-    titulo: "alquimistas do Caldeirão do Mártir",
     tiers: [1, 2, 3, 4],
-    motivos: {
+    descricoes: {
       coletar: [
-        "Precisamos de {alvo} para uma fórmula nova. Frescos, por favor!",
-        "Harlan derrubou o estoque inteiro de novo. Precisamos de {alvo}.",
-        "Uma encomenda especial exige {alvo}. Pagamos bem pela qualidade.",
+        "Harlan e Elian precisam de {alvo} para uma fórmula nova.",
+        "Harlan derrubou o estoque de novo; o Caldeirão precisa de {alvo}.",
       ],
       matar: [
-        "Precisamos de partes frescas da criatura para uma poção. Inteiras, se possível.",
+        "O Caldeirão do Mártir paga por partes frescas da criatura.",
       ],
     },
   },
   {
     nome: "Mara",
-    titulo: "dona do Armazém do Explorador",
     tiers: [1, 2, 3],
-    motivos: {
+    descricoes: {
       resgatar: [
-        "Um dos meus carregadores não voltou da última entrega.",
-        "Vendi mapas a um grupo que já devia ter voltado. Isso não é bom para os negócios.",
+        "Um carregador de Mara não voltou da última entrega.",
       ],
       coletar: [
-        "Meu estoque de {alvo} acabou e há uma expedição saindo em breve.",
+        "O Armazém do Explorador ficou sem {alvo}.",
       ],
       matar: [
-        "Minhas caravanas de suprimentos estão sendo atacadas no caminho.",
+        "As caravanas de Mara estão sendo atacadas no caminho.",
       ],
     },
   },
   {
     nome: "Borin",
-    titulo: "caçador do Mercado Central",
     tiers: [1, 2, 3],
-    motivos: {
+    descricoes: {
       matar: [
-        "Essa praga está espantando toda a caça das florestas. Ajudem um velho caçador.",
-        "Conheço essas matas como a palma da mão, e isso não devia estar lá.",
+        "Borin diz que a ameaça espanta toda a caça da região.",
       ],
       coletar: [
-        "Preciso de {alvo} para curtir as peles desta estação.",
+        "Borin precisa de {alvo} para curtir as peles.",
       ],
     },
   },
   {
     nome: "Orin",
-    titulo: "herborista do Mercado Central",
     tiers: [1, 2, 3],
-    motivos: {
+    descricoes: {
       coletar: [
-        "Minhas prateleiras de {alvo} estão vazias, e os doentes não esperam.",
-        "Colham {alvo} com cuidado, sem arrancar pela raiz. A natureza agradece.",
+        "As prateleiras de Orin estão sem {alvo}.",
       ],
       resgatar: [
-        "Meu ajudante foi colher ervas e não voltou. Ele conhece o caminho...",
+        "Um ajudante de Orin foi colher ervas e não retornou.",
       ],
     },
   },
   {
     nome: "Talia",
-    titulo: "vendedora de tecidos do Mercado Central",
     tiers: [1, 2],
-    motivos: {
+    descricoes: {
       coletar: [
-        "Preciso de {alvo} para tingir um lote de tecidos. Rápido, que a feira é amanhã!",
+        "Talia precisa de {alvo} para tingir tecidos.",
       ],
       resgatar: [
-        "Minha irmã foi entregar uma encomenda e não voltou.",
+        "A irmã de Talia foi fazer uma entrega e não voltou.",
       ],
     },
   },
   {
     nome: "Rurik",
-    titulo: "mercador de gemas do Mercado Central",
     tiers: [2, 3, 4],
-    motivos: {
+    descricoes: {
       coletar: [
-        "Pago bem por {alvo}. Sem perguntas, sem testemunhas.",
-        "Um cliente muito especial quer {alvo}. Discrição é parte do pagamento.",
+        "Rurik paga bem por {alvo}, sem perguntas.",
       ],
       matar: [
-        "Essa coisa guarda um veio de cristais que me interessa. Livrem-se dela.",
+        "Rurik quer livre o caminho até um veio de cristais.",
       ],
     },
   },
   {
     nome: "Ichi",
-    titulo: "dona da Relíquias do Passado",
     tiers: [2, 3],
-    motivos: {
+    descricoes: {
       resgatar: [
-        "Um fornecedor me deve peças e sumiu. Quero ele de volta inteiro.",
+        "Um fornecedor de Ichi sumiu devendo peças.",
       ],
       coletar: [
-        "Preciso de {alvo} para restaurar uma relíquia antiga.",
+        "Ichi precisa de {alvo} para restaurar uma relíquia.",
       ],
     },
   },
 
-  // ---------- Templo e nobreza (Distrito Céu Dourado) ----------
+  // ---------- Templo e nobreza ----------
   {
     nome: "Lyra",
-    titulo: "sacerdotisa do Templo Dourado",
     tiers: [1, 2, 3, 4],
-    motivos: {
+    descricoes: {
       resgatar: [
-        "Um fiel do templo desapareceu. O Clero Dourado recompensará... após a devida doação.",
-        "Tragam de volta esta alma devota. Os deuses (e o templo) serão gratos.",
+        "Um fiel do Templo Dourado sumiu. Lyra promete recompensa.",
       ],
       coletar: [
-        "O templo precisa de {alvo} para os rituais de cura. Doações também são aceitas.",
+        "O Templo Dourado precisa de {alvo} para os rituais.",
       ],
       matar: [
-        "Essa abominação afasta os peregrinos e, com eles, as oferendas.",
+        "Lyra reclama que a ameaça afasta os peregrinos (e as doações).",
       ],
     },
   },
   {
     nome: "Conselho do Céu Dourado",
-    titulo: "em nome dos nobres da cidade",
     tiers: [3, 4],
-    motivos: {
+    descricoes: {
       resgatar: [
-        "Exige-se o retorno imediato e discreto. Nenhuma palavra a ninguém.",
-        "A família oferece generosa recompensa e espera absoluto sigilo.",
+        "Uma família nobre pede resgate com total sigilo.",
       ],
       matar: [
-        "A ameaça às rotas comerciais com os Quatro Reinos não será tolerada.",
+        "Os nobres querem as rotas com os Quatro Reinos seguras.",
       ],
     },
   },
   {
     nome: "Miranda",
-    titulo: "do Refúgio das Estrelas",
     tiers: [2, 3],
-    motivos: {
+    descricoes: {
       resgatar: [
-        "Um frequentador da biblioteca desapareceu. Ele sabia coisas demais para sumir assim.",
+        "Um frequentador do Refúgio das Estrelas desapareceu.",
       ],
       coletar: [
-        "Um cliente generoso deseja {alvo}. Eu sempre atendo meus clientes.",
+        "Miranda tem um cliente generoso que deseja {alvo}.",
       ],
     },
   },
@@ -236,73 +212,66 @@ export const contratantes = [
   // ---------- Estudiosos ----------
   {
     nome: "Elysia",
-    titulo: "exploradora de ruínas",
     tiers: [2, 3, 4],
-    motivos: {
+    descricoes: {
       coletar: [
-        "Amostras de {alvo} podem revelar a idade das catacumbas. Tragam com cuidado.",
+        "Elysia quer amostras de {alvo} para estudar as catacumbas.",
       ],
       matar: [
-        "Algo tomou as ruínas que estudo. Limpem o caminho; os ossos da terra esperam.",
+        "Algo tomou as ruínas que Elysia estuda.",
       ],
       resgatar: [
-        "Meu assistente de escavação não voltou das ruínas.",
+        "O assistente de escavação de Elysia não voltou.",
       ],
     },
   },
   {
     nome: "Kael",
-    titulo: "mago errante, freguês do Refúgio das Estrelas",
     tiers: [2, 3, 4],
-    motivos: {
+    descricoes: {
       coletar: [
-        "Preciso de {alvo} para um velho experimento. Não perguntem qual.",
+        "Kael precisa de {alvo} para um velho experimento.",
       ],
       matar: [
-        "Eu deveria cuidar disso. Já cuidei de coisa pior, antes... Paguem uma bebida a quem conseguir.",
+        "Kael paga uma bebida a quem resolver isso.",
       ],
     },
   },
 
-  // ---------- Povo da cidade (Distrito Pata do Dragão e portões) ----------
+  // ---------- Guarda e moradores ----------
   {
     nome: "Guarda do Portão Verde",
-    titulo: "vigia da estrada do sul",
     tiers: [1, 2, 3],
-    motivos: {
+    descricoes: {
       matar: [
-        "Viajantes chegam feridos pela estrada do sul. Precisamos de reforço.",
-        "A guarda não pode deixar o portão. Contratamos quem possa.",
+        "A guarda do Portão Verde pede reforço na estrada do sul.",
       ],
       resgatar: [
-        "Alguém atravessou o portão ao entardecer e não voltou. Lembram da criança de anos atrás?",
+        "Alguém saiu pelo Portão Verde ao entardecer e não voltou.",
       ],
     },
   },
   {
     nome: "Guarda do Portão do Escudo",
-    titulo: "posto do leste",
     tiers: [2, 3, 4],
-    motivos: {
+    descricoes: {
       matar: [
-        "Ataques perto das casas mais pobres do leste. O povo está com medo.",
+        "Ataques perto das casas pobres do leste; a guarda pede ajuda.",
       ],
     },
   },
   {
     nome: "Moradores da Pata do Dragão",
-    titulo: "vizinhança do distrito residencial",
     tiers: [1, 2],
-    motivos: {
+    descricoes: {
       resgatar: [
-        "Juntamos o que pudemos. Por favor, tragam nosso vizinho de volta.",
-        "A família está desesperada. Toda a rua contribuiu com a recompensa.",
+        "A vizinhança da Pata do Dragão juntou moedas pelo resgate.",
       ],
       matar: [
-        "As crianças já não podem brincar fora dos muros. Ajudem-nos.",
+        "As crianças da Pata do Dragão já não brincam fora dos muros.",
       ],
       coletar: [
-        "Precisamos de {alvo} para o festival do bairro.",
+        "O festival do bairro precisa de {alvo}.",
       ],
     },
   },
@@ -311,59 +280,53 @@ export const contratantes = [
 // =====================================================================
 //  HABITANTES — gente comum da cidade
 // =====================================================================
-//  Moradores que também pregam contratos, sem tanta descrição.
-//  Aparecem em missões de tier 1 a 3 (em cerca de metade delas,
-//  no lugar de um dos contratantes acima).
-//  "titulo" é opcional: sem ele, o cartaz mostra só o nome.
-//  Os motivos são gerais e servem para qualquer habitante.
+//  Moradores que também pedem serviços. Aparecem em missões de tier 1
+//  a 3 (em cerca de metade delas, no lugar de um contratante acima).
+//  Nas frases, {nome} é trocado por um destes nomes ou apelidos, e
+//  {alvo} pelo alvo da missão.
 // =====================================================================
 
 export const habitantes = [
-  { nome: "Bram", titulo: "padeiro" },
-  { nome: "Hilda", titulo: "lavadeira" },
-  { nome: "Tobias" },
-  { nome: "Wenna", titulo: "costureira" },
-  { nome: "Osric", titulo: "estivador da Espada Alta" },
-  { nome: "Marta" },
-  { nome: "Fennick", titulo: "aprendiz de escriba" },
-  { nome: "Ilse", titulo: "criadora de cabras" },
-  { nome: "Garrick" },
-  { nome: "Nell", titulo: "ajudante de cozinha" },
-  { nome: "Doran", titulo: "carroceiro" },
-  { nome: "Sabine" },
-  { nome: "Corwin", titulo: "sapateiro" },
-  { nome: "Petra", titulo: "parteira" },
-  { nome: "Aldo" },
-  { nome: "Yara", titulo: "vendedora de flores" },
-  { nome: "Thorvald", titulo: "mineiro aposentado" },
-  { nome: "Joaquim", titulo: "pescador" },
-  { nome: "Inês" },
-  { nome: "Rosalina", titulo: "dona de pensão" },
-  { nome: "Benedito", titulo: "sineiro" },
-  { nome: "Jory" },
-  { nome: "Uma mãe aflita" },
-  { nome: "Um vizinho preocupado" },
-  { nome: "Anônimo" },
-  { nome: "Assinado apenas com um X" },
+  "Bram, o padeiro,",
+  "Hilda, a lavadeira,",
+  "Tobias",
+  "Wenna, a costureira,",
+  "Osric, o estivador,",
+  "Marta",
+  "Fennick, o aprendiz de escriba,",
+  "Ilse, a criadora de cabras,",
+  "Garrick",
+  "Nell",
+  "Doran, o carroceiro,",
+  "Sabine",
+  "Corwin, o sapateiro,",
+  "Petra, a parteira,",
+  "Aldo",
+  "Yara, a florista,",
+  "Thorvald, o mineiro,",
+  "Joaquim, o pescador,",
+  "Inês",
+  "Rosalina, da pensão,",
+  "Benedito, o sineiro,",
+  "Jory",
 ];
 
-export const motivosHabitantes = {
+// {nome} sempre aparece como sujeito da frase, no começo
+// (por isso os apelidos acima terminam com vírgula).
+export const descricoesHabitantes = {
   resgatar: [
-    "Por favor, ajudem. Não sei mais a quem recorrer.",
-    "Saiu de manhã e não voltou. Não é do feitio.",
-    "Pago o que tiver, só tragam de volta.",
-    "Já faz dois dias. A guarda não fez nada.",
+    "{nome} pede ajuda: um parente sumiu há dois dias.",
+    "{nome} procura alguém que saiu de manhã e não voltou.",
+    "{nome} oferece o que tem pelo retorno de um parente.",
   ],
   matar: [
-    "Não aguento mais esse barulho à noite.",
-    "Levou minhas galinhas. Todas.",
-    "Meus filhos têm medo de sair de casa.",
-    "Pago em moedas e numa boa refeição.",
+    "{nome} não aguenta mais os ataques à noite.",
+    "{nome} perdeu todas as galinhas para a ameaça.",
+    "{nome} paga em moedas e numa boa refeição.",
   ],
   coletar: [
-    "Preciso de {alvo}. É para um remédio da minha mãe.",
-    "Quem trouxer {alvo} primeiro leva a recompensa.",
-    "Encomenda de {alvo}, entregar na Pata do Dragão.",
-    "Minha receita de família leva {alvo}.",
+    "{nome} precisa de {alvo} para um remédio caseiro.",
+    "{nome} encomendou {alvo}.",
+    "{nome} precisa de {alvo} para uma receita de família.",
   ],
 };
