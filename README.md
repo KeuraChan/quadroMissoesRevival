@@ -66,6 +66,3 @@ Exemplos: uma caça de CD 6 paga de 1 po a 1 po 9 pp; um resgate de CD 20 paga d
 - **Resgate:** 50% de chance de uma gema ou obra de arte do Guia do Mestre, de 10 po (tier 1) a 250 po (tier 4).
 - **Coleta:** sempre traz um ingrediente de alquimia.
 
-Cada atualização segue a numeração 1.2.n (versão atual: 1.2.5) e fica registrada no [CHANGELOG](CHANGELOG.md). Ao lançar uma versão, atualize `js/versao.js`, os `?v=` dos imports e o CHANGELOG.
-
-As mudanças são feitas primeiro em uma branch de desenvolvimento e só vão para a `main` (o site no ar) depois de aprovadas.
