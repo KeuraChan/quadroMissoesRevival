@@ -12,7 +12,7 @@
 
 import { mulberry32, gerarMissao } from "./gerador.js?v=1.2.1";
 import { VERSAO } from "./versao.js?v=1.2.1";
-import { frasesLocal, fraseLocalPadrao, frasesDificuldade } from "./dados_frases.js?v=1.2.1";
+import { dicas } from "./dados_frases.js?v=1.2.1";
 import { contratantes, habitantes, descricoesHabitantes } from "./dados_contratantes.js?v=1.2.1";
 import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2.1";
 
@@ -75,9 +75,10 @@ function criarCartaz(missao, enfeite) {
   const cd = 12 + (missao.dificuldade - 7); // = dificuldade + 5
   const faixa = missao.tier;
 
-  const fraseLocal = sortear(frasesLocal[missao.local] || fraseLocalPadrao, enfeite);
-  const fraseDificuldade = sortear(frasesDificuldade[missao.tipo][faixa - 1], enfeite);
+  // Linha do cartaz: pedido + dica de dificuldade, numa frase só
   const pedido = escolherPedido(missao, enfeite);
+  const dica = sortear(dicas[missao.tipo][faixa], enfeite);
+  const descricao = `${pedido}, ${dica}.`;
   const inclinacao = (enfeite() * 3 - 1.5).toFixed(2);
   const largura = Math.round(270 + enfeite() * 80); // 270 a 350 px
   const desnivel = Math.round(enfeite() * 18); // pequeno desalinhamento vertical
@@ -102,15 +103,13 @@ function criarCartaz(missao, enfeite) {
     </div>
     <p class="missao-tipo">${info.contrato}</p>
     <h2 class="missao-titulo">${capitalizar(missao.alvo)}</h2>
-    <p class="missao-chamado">${fraseLocal}</p>
-    <p class="missao-pedido">${pedido}</p>
+    <p class="missao-chamado">${descricao}</p>
     <hr />
     <dl>
       <dt>${info.onde}</dt><dd>${missao.local}</dd>
       <dt>Recompensa</dt><dd>${recompensa}</dd>
       <dt>Prazo</dt><dd>${missao.dias} ${missao.dias === 1 ? "dia" : "dias"} de tempo livre${missao.naCidade ? " (dentro dos muros)" : ""}</dd>
     </dl>
-    <p class="missao-aviso faixa-${faixa}">${fraseDificuldade}</p>
     <p class="missao-teste"><strong>Prova:</strong> ${info.teste}</p>
     <div class="lacre" style="--giro: ${giroLacre}deg" aria-hidden="true">
       <img src="img/selo-guilda-cera.png" alt="" />

@@ -6,9 +6,9 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 ## [1.2.1] — 2026-12-11
 
 ### Adicionado
-- Descrição curta do pedido em cada contrato, citando quem pediu o serviço e por quê (ex.: "Foi colher ervas para Orin e não retornou."). Usa os NPCs da Cidade Taverna do Dragão Dormente, cada um só nos tipos de missão e tiers que combinam com ele (`js/dados_contratantes.js`).
+- Cada contrato tem uma única linha curta em itálico: quem pediu e por quê, mais uma dica ligada ao tipo e à dificuldade (ex.: "Foi colher ervas para Orin e não retornou, provavelmente só se perdeu."). Usa os NPCs da Cidade Taverna do Dragão Dormente, cada um só nos tipos de missão e tiers que combinam com ele (`js/dados_contratantes.js` e `js/dados_frases.js`).
 - Novos locais na cidade e arredores: subterrâneos da taverna, catacumbas sob a cidade, mansão esquecida da Pata do Dragão, Poço dos Sussurros, além do Portão Verde, rotas do Portão da Espada e Montanhas dos Sussurros.
-- Mais frases: três por local (com referências aos boatos da cidade) e três avisos por tipo e tier.
+- Removidas as frases de ambientação por local e o aviso separado de dificuldade, para os cartazes ficarem menores.
 - Habitantes comuns também pedem serviços (Bram, o padeiro; Hilda, a lavadeira; Petra, a parteira; e outros). Nos tiers 1 a 3, cerca de metade dos contratos vem deles.
 - Missões dentro da cidade: subterrâneos da taverna, catacumbas, mansão esquecida, Poço dos Sussurros, becos da Pata do Dragão, armazéns da Espada Alta, esgotos e Praça Central. Elas têm prazo de apenas 1 dia de tempo livre ("dentro dos muros"), mas pagam de acordo com a dificuldade.
 

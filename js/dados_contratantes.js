@@ -2,12 +2,12 @@
 //  CONTRATANTES — quem pediu o serviço e por quê
 // =====================================================================
 //  Baseado no material da Cidade Taverna do Dragão Dormente.
-//  Cada contrato mostra UMA frase curta de descrição, citando quem pediu.
-//  Ex.: "Foi colher ervas para Orin e não retornou."
+//  Cada contrato mostra UMA linha curta: o pedido daqui + uma dica de
+//  dificuldade (js/dados_frases.js), separados por vírgula.
+//  Ex.: "Foi colher ervas para Orin e não retornou, provavelmente só se perdeu."
+//  Escreva os pedidos sem ponto final, curtos e diretos.
 //  Em resgates, a frase fala da pessoa do título do cartaz sem repetir
 //  quem ela é (o título já diz: "Carpinteiro", "Criança"...).
-//  Mantenha as frases curtas (uma linha, se possível) para o cartaz
-//  não crescer demais.
 //
 //  Cada contratante tem:
 //    nome ......... só para organização (não aparece sozinho no cartaz)
@@ -24,17 +24,16 @@
 // =====================================================================
 
 export const contratantes = [
-  // ---------- Guilda e Taverna ----------
   {
     nome: "Amargo",
     tiers: [3, 4],
     descricoes: {
       matar: [
-        "Contrato oficial da guilda, assinado por Amargo.",
-        "Amargo quer a ameaça eliminada. Sem desculpas.",
+        "Contrato oficial da guilda",
+        "Amargo quer a ameaça eliminada",
       ],
       resgatar: [
-        "Amargo exige o resgate. A guilda não abandona os seus.",
+        "Pedido de resgate da guilda",
       ],
     },
   },
@@ -43,15 +42,14 @@ export const contratantes = [
     tiers: [1, 2, 3],
     descricoes: {
       matar: [
-        "Os fornecedores de Elkas têm medo de pegar a estrada.",
-        "Um cliente de Elkas foi atacado voltando para casa.",
+        "Fornecedores de Elkas foram atacados",
+        "Um cliente de Elkas foi atacado",
       ],
       coletar: [
-        "Elkas precisa de {alvo} para o novo licor da casa.",
+        "Elkas precisa de {alvo} para um licor",
       ],
       resgatar: [
-        "Saiu da taverna à noite e não voltou, avisa Elkas.",
-        "Hospedou-se na taverna e sumiu sem buscar as coisas.",
+        "Saiu da taverna e não voltou, avisa Elkas",
       ],
     },
   },
@@ -60,24 +58,22 @@ export const contratantes = [
     tiers: [3, 4],
     descricoes: {
       matar: [
-        "Drake indicou este contrato aos mais corajosos.",
+        "Indicado por Drake",
       ],
     },
   },
-
-  // ---------- Comércio ----------
   {
     nome: "Goram",
     tiers: [1, 2, 3, 4],
     descricoes: {
       matar: [
-        "A ameaça assusta os carroceiros que trazem o ferro de Goram.",
+        "A ameaça assusta os carroceiros de Goram",
       ],
       coletar: [
-        "Goram precisa de {alvo} para temperar uma lâmina.",
+        "Goram precisa de {alvo} para a forja",
       ],
       resgatar: [
-        "Foi buscar carvão para Goram e não voltou.",
+        "Foi buscar carvão para Goram e não voltou",
       ],
     },
   },
@@ -86,11 +82,11 @@ export const contratantes = [
     tiers: [1, 2, 3, 4],
     descricoes: {
       coletar: [
-        "Harlan e Elian precisam de {alvo} para uma fórmula nova.",
-        "Harlan derrubou o estoque de novo; o Caldeirão precisa de {alvo}.",
+        "O Caldeirão do Mártir precisa de {alvo}",
+        "Harlan e Elian pedem {alvo}",
       ],
       matar: [
-        "O Caldeirão do Mártir paga por partes frescas da criatura.",
+        "O Caldeirão do Mártir quer partes da criatura",
       ],
     },
   },
@@ -99,13 +95,13 @@ export const contratantes = [
     tiers: [1, 2, 3],
     descricoes: {
       resgatar: [
-        "Saiu numa entrega para Mara e não voltou.",
+        "Saiu numa entrega para Mara e não voltou",
       ],
       coletar: [
-        "O Armazém do Explorador ficou sem {alvo}.",
+        "O Armazém do Explorador ficou sem {alvo}",
       ],
       matar: [
-        "As caravanas de Mara estão sendo atacadas no caminho.",
+        "Caravanas de Mara atacadas no caminho",
       ],
     },
   },
@@ -114,10 +110,10 @@ export const contratantes = [
     tiers: [1, 2, 3],
     descricoes: {
       matar: [
-        "Borin diz que a ameaça espanta toda a caça da região.",
+        "Borin diz que a ameaça espanta a caça",
       ],
       coletar: [
-        "Borin precisa de {alvo} para curtir as peles.",
+        "Borin precisa de {alvo}",
       ],
     },
   },
@@ -126,10 +122,10 @@ export const contratantes = [
     tiers: [1, 2, 3],
     descricoes: {
       coletar: [
-        "As prateleiras de Orin estão sem {alvo}.",
+        "Orin está sem {alvo}",
       ],
       resgatar: [
-        "Foi colher ervas para Orin e não retornou.",
+        "Foi colher ervas para Orin e não retornou",
       ],
     },
   },
@@ -138,10 +134,10 @@ export const contratantes = [
     tiers: [1, 2],
     descricoes: {
       coletar: [
-        "Talia precisa de {alvo} para tingir tecidos.",
+        "Talia precisa de {alvo} para tingir tecidos",
       ],
       resgatar: [
-        "Foi fazer uma entrega para Talia e não voltou.",
+        "Foi fazer uma entrega para Talia e não voltou",
       ],
     },
   },
@@ -150,10 +146,10 @@ export const contratantes = [
     tiers: [2, 3, 4],
     descricoes: {
       coletar: [
-        "Rurik paga bem por {alvo}, sem perguntas.",
+        "Rurik paga bem por {alvo}",
       ],
       matar: [
-        "Rurik quer livre o caminho até um veio de cristais.",
+        "Rurik quer o caminho livre até um veio de cristais",
       ],
     },
   },
@@ -162,27 +158,25 @@ export const contratantes = [
     tiers: [2, 3],
     descricoes: {
       resgatar: [
-        "Sumiu devendo peças a Ichi, que quer tudo resolvido.",
+        "Sumiu devendo peças a Ichi",
       ],
       coletar: [
-        "Ichi precisa de {alvo} para restaurar uma relíquia.",
+        "Ichi precisa de {alvo} para uma relíquia",
       ],
     },
   },
-
-  // ---------- Templo e nobreza ----------
   {
     nome: "Lyra",
     tiers: [1, 2, 3, 4],
     descricoes: {
       resgatar: [
-        "Sumiu depois de rezar no Templo Dourado. Lyra promete recompensa.",
+        "Sumiu após visitar o Templo Dourado",
       ],
       coletar: [
-        "O Templo Dourado precisa de {alvo} para os rituais.",
+        "O Templo Dourado precisa de {alvo}",
       ],
       matar: [
-        "Lyra reclama que a ameaça afasta os peregrinos (e as doações).",
+        "Lyra quer o caminho livre para os peregrinos",
       ],
     },
   },
@@ -191,10 +185,10 @@ export const contratantes = [
     tiers: [3, 4],
     descricoes: {
       resgatar: [
-        "Uma família nobre pede resgate com total sigilo.",
+        "Pedido sigiloso de uma família nobre",
       ],
       matar: [
-        "Os nobres querem as rotas com os Quatro Reinos seguras.",
+        "Os nobres querem as rotas comerciais seguras",
       ],
     },
   },
@@ -203,27 +197,25 @@ export const contratantes = [
     tiers: [2, 3],
     descricoes: {
       resgatar: [
-        "Frequentava o Refúgio das Estrelas e desapareceu.",
+        "Frequentava o Refúgio das Estrelas e sumiu",
       ],
       coletar: [
-        "Miranda tem um cliente generoso que deseja {alvo}.",
+        "Miranda tem um cliente que deseja {alvo}",
       ],
     },
   },
-
-  // ---------- Estudiosos ----------
   {
     nome: "Elysia",
     tiers: [2, 3, 4],
     descricoes: {
       coletar: [
-        "Elysia quer amostras de {alvo} para estudar as catacumbas.",
+        "Elysia quer amostras de {alvo}",
       ],
       matar: [
-        "Algo tomou as ruínas que Elysia estuda.",
+        "Algo ocupa as ruínas que Elysia estuda",
       ],
       resgatar: [
-        "Ajudava nas escavações de Elysia e não voltou.",
+        "Ajudava Elysia nas escavações e não voltou",
       ],
     },
   },
@@ -232,24 +224,22 @@ export const contratantes = [
     tiers: [2, 3, 4],
     descricoes: {
       coletar: [
-        "Kael precisa de {alvo} para um velho experimento.",
+        "Kael precisa de {alvo} para um experimento",
       ],
       matar: [
-        "Kael paga uma bebida a quem resolver isso.",
+        "Kael paga uma bebida a quem resolver",
       ],
     },
   },
-
-  // ---------- Guarda e moradores ----------
   {
     nome: "Guarda do Portão Verde",
     tiers: [1, 2, 3],
     descricoes: {
       matar: [
-        "A guarda do Portão Verde pede reforço na estrada do sul.",
+        "A guarda do Portão Verde pede reforço",
       ],
       resgatar: [
-        "Saiu pelo Portão Verde ao entardecer e não voltou.",
+        "Saiu pelo Portão Verde e não voltou",
       ],
     },
   },
@@ -258,7 +248,7 @@ export const contratantes = [
     tiers: [2, 3, 4],
     descricoes: {
       matar: [
-        "Ataques perto das casas pobres do leste; a guarda pede ajuda.",
+        "A guarda do Portão do Escudo pede ajuda",
       ],
     },
   },
@@ -267,13 +257,13 @@ export const contratantes = [
     tiers: [1, 2],
     descricoes: {
       resgatar: [
-        "A vizinhança da Pata do Dragão juntou moedas pelo resgate.",
+        "A vizinhança da Pata do Dragão pede ajuda",
       ],
       matar: [
-        "As crianças da Pata do Dragão já não brincam fora dos muros.",
+        "Moradores da Pata do Dragão pedem ajuda",
       ],
       coletar: [
-        "O festival do bairro precisa de {alvo}.",
+        "O festival do bairro precisa de {alvo}",
       ],
     },
   },
@@ -313,22 +303,19 @@ export const habitantes = [
   "Jory",
 ];
 
-// {nome} sempre aparece como sujeito da frase, no começo
+// {nome} sempre aparece no começo da frase, como sujeito
 // (por isso os apelidos acima terminam com vírgula).
 export const descricoesHabitantes = {
   resgatar: [
-    "{nome} pede ajuda: um parente sumiu há dois dias.",
-    "{nome} procura alguém que saiu de manhã e não voltou.",
-    "{nome} oferece o que tem pelo retorno de um parente.",
+    "{nome} pede ajuda para achar um parente",
+    "{nome} oferece recompensa pelo retorno",
   ],
   matar: [
-    "{nome} não aguenta mais os ataques à noite.",
-    "{nome} perdeu todas as galinhas para a ameaça.",
-    "{nome} paga em moedas e numa boa refeição.",
+    "{nome} teve as galinhas atacadas",
+    "{nome} pede ajuda contra a ameaça",
   ],
   coletar: [
-    "{nome} precisa de {alvo} para um remédio caseiro.",
-    "{nome} encomendou {alvo}.",
-    "{nome} precisa de {alvo} para uma receita de família.",
+    "{nome} precisa de {alvo}",
+    "{nome} encomendou {alvo}",
   ],
 };

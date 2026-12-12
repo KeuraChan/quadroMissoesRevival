@@ -435,13 +435,6 @@ body.entrando .quadro {
   text-align: center;
 }
 
-/* descrição curta do pedido (quem pediu e por quê) */
-.missao-pedido {
-  margin: 0 0 8px;
-  text-align: center;
-  font-size: 0.98rem;
-}
-
 .missao hr {
   border: 0;
   height: 1px;
@@ -464,22 +457,6 @@ body.entrando .quadro {
 .missao dd {
   margin: 0;
 }
-
-.missao-aviso {
-  margin: 10px 0 0;
-  font-style: italic;
-  font-size: 0.95rem;
-}
-
-.missao-aviso::before {
-  content: "⚔ ";
-  font-style: normal;
-}
-
-.missao-aviso.faixa-1 { color: #3d6b35; }
-.missao-aviso.faixa-2 { color: #2f4f7a; }
-.missao-aviso.faixa-3 { color: #8a1c14; }
-.missao-aviso.faixa-4 { color: #4a1d63; font-weight: bold; }
 
 .missao-teste {
   margin: 12px 0 0;
