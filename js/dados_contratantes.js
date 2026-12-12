@@ -3,7 +3,9 @@
 // =====================================================================
 //  Baseado no material da Cidade Taverna do Dragão Dormente.
 //  Cada contrato mostra UMA frase curta de descrição, citando quem pediu.
-//  Ex.: "Um ajudante de Orin foi colher ervas e não retornou."
+//  Ex.: "Foi colher ervas para Orin e não retornou."
+//  Em resgates, a frase fala da pessoa do título do cartaz sem repetir
+//  quem ela é (o título já diz: "Carpinteiro", "Criança"...).
 //  Mantenha as frases curtas (uma linha, se possível) para o cartaz
 //  não crescer demais.
 //
@@ -32,7 +34,7 @@ export const contratantes = [
         "Amargo quer a ameaça eliminada. Sem desculpas.",
       ],
       resgatar: [
-        "Um membro da guilda não voltou. Amargo exige o resgate.",
+        "Amargo exige o resgate. A guilda não abandona os seus.",
       ],
     },
   },
@@ -48,8 +50,8 @@ export const contratantes = [
         "Elkas precisa de {alvo} para o novo licor da casa.",
       ],
       resgatar: [
-        "Um ajudante da cozinha de Elkas sumiu sem avisar.",
-        "Um hóspede da taverna saiu cedo e não voltou.",
+        "Saiu da taverna à noite e não voltou, avisa Elkas.",
+        "Hospedou-se na taverna e sumiu sem buscar as coisas.",
       ],
     },
   },
@@ -75,7 +77,7 @@ export const contratantes = [
         "Goram precisa de {alvo} para temperar uma lâmina.",
       ],
       resgatar: [
-        "O aprendiz de Goram foi buscar carvão e não voltou.",
+        "Foi buscar carvão para Goram e não voltou.",
       ],
     },
   },
@@ -97,7 +99,7 @@ export const contratantes = [
     tiers: [1, 2, 3],
     descricoes: {
       resgatar: [
-        "Um carregador de Mara não voltou da última entrega.",
+        "Saiu numa entrega para Mara e não voltou.",
       ],
       coletar: [
         "O Armazém do Explorador ficou sem {alvo}.",
@@ -127,7 +129,7 @@ export const contratantes = [
         "As prateleiras de Orin estão sem {alvo}.",
       ],
       resgatar: [
-        "Um ajudante de Orin foi colher ervas e não retornou.",
+        "Foi colher ervas para Orin e não retornou.",
       ],
     },
   },
@@ -139,7 +141,7 @@ export const contratantes = [
         "Talia precisa de {alvo} para tingir tecidos.",
       ],
       resgatar: [
-        "A irmã de Talia foi fazer uma entrega e não voltou.",
+        "Foi fazer uma entrega para Talia e não voltou.",
       ],
     },
   },
@@ -160,7 +162,7 @@ export const contratantes = [
     tiers: [2, 3],
     descricoes: {
       resgatar: [
-        "Um fornecedor de Ichi sumiu devendo peças.",
+        "Sumiu devendo peças a Ichi, que quer tudo resolvido.",
       ],
       coletar: [
         "Ichi precisa de {alvo} para restaurar uma relíquia.",
@@ -174,7 +176,7 @@ export const contratantes = [
     tiers: [1, 2, 3, 4],
     descricoes: {
       resgatar: [
-        "Um fiel do Templo Dourado sumiu. Lyra promete recompensa.",
+        "Sumiu depois de rezar no Templo Dourado. Lyra promete recompensa.",
       ],
       coletar: [
         "O Templo Dourado precisa de {alvo} para os rituais.",
@@ -201,7 +203,7 @@ export const contratantes = [
     tiers: [2, 3],
     descricoes: {
       resgatar: [
-        "Um frequentador do Refúgio das Estrelas desapareceu.",
+        "Frequentava o Refúgio das Estrelas e desapareceu.",
       ],
       coletar: [
         "Miranda tem um cliente generoso que deseja {alvo}.",
@@ -221,7 +223,7 @@ export const contratantes = [
         "Algo tomou as ruínas que Elysia estuda.",
       ],
       resgatar: [
-        "O assistente de escavação de Elysia não voltou.",
+        "Ajudava nas escavações de Elysia e não voltou.",
       ],
     },
   },
@@ -247,7 +249,7 @@ export const contratantes = [
         "A guarda do Portão Verde pede reforço na estrada do sul.",
       ],
       resgatar: [
-        "Alguém saiu pelo Portão Verde ao entardecer e não voltou.",
+        "Saiu pelo Portão Verde ao entardecer e não voltou.",
       ],
     },
   },
