@@ -66,36 +66,6 @@ Exemplos: uma caça de CD 6 paga de 1 po a 1 po 9 pp; um resgate de CD 20 paga d
 - **Resgate:** 50% de chance de uma gema ou obra de arte do Guia do Mestre, de 10 po (tier 1) a 250 po (tier 4).
 - **Coleta:** sempre traz um ingrediente de alquimia.
 
-## Onde mudar cada coisa
-
-| Quero mudar... | Arquivo |
-|---|---|
-| Valores de recompensa e bônus por tier | `js/recompensas.js` |
-| Itens extras e suas chances | `js/dados_loot.js` |
-| Alvos por tipo e tier | `js/dados_alvos.js` |
-| Locais (e quais são dentro da cidade) | `js/dados_locais.js` |
-| Moradores que pedem serviços | `js/dados_contratantes.js` |
-| Dicas de dificuldade | `js/dados_frases.js` |
-| Chance de cada dificuldade | `js/gerador.js` |
-| Visual | `css/style.css` |
-| Músicas e sons | `js/audio.js` e a pasta `music/` |
-
-Nas listas, a chance de um item é o número de vezes que ele aparece: repetir uma linha deixa o item mais comum.
-
-Mudar valores (como min/max de recompensa) não muda quais missões aparecem. Adicionar ou remover itens de uma lista muda o sorteio das missões seguintes do dia.
-
-## Rodar no computador
-
-O site usa módulos JavaScript, então precisa de um servidor local (abrir o `index.html` direto não funciona). Na pasta do projeto:
-
-```
-python -m http.server 8000
-```
-
-Depois abra http://localhost:8000.
-
-## Versões
-
 Cada atualização segue a numeração 1.2.n (versão atual: 1.2.5) e fica registrada no [CHANGELOG](CHANGELOG.md). Ao lançar uma versão, atualize `js/versao.js`, os `?v=` dos imports e o CHANGELOG.
 
 As mudanças são feitas primeiro em uma branch de desenvolvimento e só vão para a `main` (o site no ar) depois de aprovadas.
