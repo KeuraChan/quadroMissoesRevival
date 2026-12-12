@@ -10,10 +10,11 @@
 //  ficam em TIPOS, logo abaixo.
 // =====================================================================
 
-import { mulberry32, gerarMissao } from "./gerador.js?v=1.2";
-import { VERSAO } from "./versao.js?v=1.2";
-import { frasesLocal, fraseLocalPadrao, frasesDificuldade } from "./dados_frases.js?v=1.2";
-import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2";
+import { mulberry32, gerarMissao } from "./gerador.js?v=1.2.5";
+import { VERSAO } from "./versao.js?v=1.2.5";
+import { dicas } from "./dados_frases.js?v=1.2.5";
+import { contratantes, habitantes, descricoesHabitantes } from "./dados_contratantes.js?v=1.2.5";
+import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2.5";
 
 // Como cada tipo aparece no cartaz e qual teste a regra off-game pede
 // Para cada tipo: título do contrato, rótulo do local e o teste das
@@ -41,6 +42,28 @@ const TIPOS = {
 };
 
 // Primeira letra maiúscula: "rato gigante" → "Rato gigante"
+// Escolhe a descrição curta do pedido (quem pediu e por quê):
+//  - nos tiers 1 a 3, em cerca de metade das vezes é um habitante comum;
+//  - senão, alguém da lista de contratantes que tenha descrições para
+//    esse tipo de missão e que costume aparecer nesse tier.
+function escolherPedido(missao, rand) {
+  const possiveis = contratantes.filter(
+    (c) => c.descricoes[missao.tipo] && c.tiers.includes(missao.tier)
+  );
+  const usarHabitante = missao.tier <= 3 && rand() < 0.5;
+
+  let frase;
+  if (usarHabitante || possiveis.length === 0) {
+    const nome = sortear(habitantes, rand);
+    frase = sortear(descricoesHabitantes[missao.tipo], rand).replaceAll("{nome}", nome);
+  } else {
+    const c = sortear(possiveis, rand);
+    frase = sortear(c.descricoes[missao.tipo], rand);
+  }
+
+  return frase.replaceAll("{alvo}", missao.alvo);
+}
+
 const capitalizar = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
 const sortear = (lista, rand) => lista[Math.floor(rand() * lista.length)];
 
@@ -52,8 +75,10 @@ function criarCartaz(missao, enfeite) {
   const cd = 12 + (missao.dificuldade - 7); // = dificuldade + 5
   const faixa = missao.tier;
 
-  const fraseLocal = sortear(frasesLocal[missao.local] || fraseLocalPadrao, enfeite);
-  const fraseDificuldade = sortear(frasesDificuldade[missao.tipo][faixa - 1], enfeite);
+  // Linha do cartaz: pedido + dica de dificuldade, numa frase só
+  const pedido = escolherPedido(missao, enfeite);
+  const dica = sortear(dicas[missao.tipo][faixa], enfeite);
+  const descricao = `${pedido}, ${dica}.`;
   const inclinacao = (enfeite() * 3 - 1.5).toFixed(2);
   const largura = Math.round(270 + enfeite() * 80); // 270 a 350 px
   const desnivel = Math.round(enfeite() * 18); // pequeno desalinhamento vertical
@@ -78,14 +103,13 @@ function criarCartaz(missao, enfeite) {
     </div>
     <p class="missao-tipo">${info.contrato}</p>
     <h2 class="missao-titulo">${capitalizar(missao.alvo)}</h2>
-    <p class="missao-chamado">${fraseLocal}</p>
+    <p class="missao-chamado">${descricao}</p>
     <hr />
     <dl>
       <dt>${info.onde}</dt><dd>${missao.local}</dd>
       <dt>Recompensa</dt><dd>${recompensa}</dd>
       <dt>Prazo</dt><dd>${missao.dias} ${missao.dias === 1 ? "dia" : "dias"} de tempo livre</dd>
     </dl>
-    <p class="missao-aviso faixa-${faixa}">${fraseDificuldade}</p>
     <p class="missao-teste"><strong>Prova:</strong> ${info.teste}</p>
     <div class="lacre" style="--giro: ${giroLacre}deg" aria-hidden="true">
       <img src="img/selo-guilda-cera.png" alt="" />

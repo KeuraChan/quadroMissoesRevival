@@ -5,4 +5,4 @@
 //      (isso força o navegador a baixar os arquivos novos);
 //   3. registre as mudanças no CHANGELOG.md.
 // Atualize aqui a cada lançamento (e registre no CHANGELOG.md).
-export const VERSAO = "1.2";
+export const VERSAO = "1.2.5";
