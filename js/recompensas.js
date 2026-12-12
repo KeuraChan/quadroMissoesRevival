@@ -36,7 +36,7 @@
 //  (ou tirá-lo) muda o sorteio das missões seguintes daquele dia.
 // =====================================================================
 
-import { lootCaca, lootResgate, suprimentosAlquimia } from "./dados_loot.js?v=1.2.1";
+import { lootCaca, lootResgate, suprimentosAlquimia } from "./dados_loot.js?v=1.2.5";
 
 // Valor base de cada tipo de missão, em pp (o sorteio inclui min e max).
 // itemExtra: lista de dados_loot.js de onde sai o item bônus, ou null para nenhum.

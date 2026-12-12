@@ -96,6 +96,6 @@ Depois abra http://localhost:8000.
 
 ## Versões
 
-Cada atualização segue a numeração 1.2.n e fica registrada no [CHANGELOG](CHANGELOG.md). Ao lançar uma versão, atualize `js/versao.js`, os `?v=` dos imports e o CHANGELOG.
+Cada atualização segue a numeração 1.2.n (versão atual: 1.2.5) e fica registrada no [CHANGELOG](CHANGELOG.md). Ao lançar uma versão, atualize `js/versao.js`, os `?v=` dos imports e o CHANGELOG.
 
 As mudanças são feitas primeiro em uma branch de desenvolvimento e só vão para a `main` (o site no ar) depois de aprovadas.

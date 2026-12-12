@@ -3,20 +3,53 @@
 Todas as mudanças importantes do quadro ficam registradas aqui.
 A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
 
-## [1.2.1] — 2026-12-11
+## [1.2.5] — 2026-12-12
 
 ### Adicionado
 - README.md com explicação do site, como usar, como tudo é calculado, onde mudar cada coisa e o link do site no ar.
-- Cada contrato tem uma única linha curta em itálico: quem pediu e por quê, mais uma dica ligada ao tipo e à dificuldade (ex.: "Foi colher ervas para Orin e não retornou, provavelmente só se perdeu."). Usa os NPCs da Cidade Taverna do Dragão Dormente, cada um só nos tipos de missão e tiers que combinam com ele (`js/dados_contratantes.js` e `js/dados_frases.js`).
-- Novos locais na cidade e arredores: subterrâneos da taverna, catacumbas sob a cidade, mansão esquecida da Pata do Dragão, Poço dos Sussurros, além do Portão Verde, rotas do Portão da Espada e Montanhas dos Sussurros.
-- Removidas as frases de ambientação por local e o aviso separado de dificuldade, para os cartazes ficarem menores.
-- Novas recompensas extras por tier (`js/dados_loot.js`): caça dá itens úteis do Livro do Jogador e do Guia do Mestre (poções de cura, antitoxina, frascos de ácido, fogo alquímico, venenos, pergaminhos), só pelo nome, e partes de monstro com valor de venda; resgate tem 50% de chance de dar uma gema ou obra de arte do Guia do Mestre (10 po no tier 1 até 250 po no tier 4).
-- Habitantes comuns também pedem serviços (Bram, o padeiro; Hilda, a lavadeira; Petra, a parteira; e outros). Nos tiers 1 a 3, cerca de metade dos contratos vem deles.
-- Missões dentro da cidade: subterrâneos da taverna, catacumbas, mansão esquecida, Poço dos Sussurros, becos da Pata do Dragão, armazéns da Espada Alta, esgotos e Praça Central. Elas têm prazo de apenas 1 dia de tempo livre, mas pagam de acordo com a dificuldade.
+
+### Alterado
+- Itens que já existem no livro aparecem só pelo nome (ex.: "Fogo Alquímico"), sem descrição do efeito.
+- O prazo das missões na cidade aparece só como "1 dia de tempo livre", sem "dentro dos muros".
+
+## [1.2.4] — 2026-12-12
+
+### Adicionado
+- Recompensas extras por tier (`js/dados_loot.js`):
+  - Caça: itens úteis do Livro do Jogador e do Guia do Mestre (Poção de Cura, Antitoxina, Frasco de Ácido, Fogo Alquímico, venenos, pergaminhos) e partes de monstro com valor de venda. Itens melhores nos tiers altos.
+  - Resgate: 50% de chance de uma gema ou obra de arte do Guia do Mestre, de 10 po (tier 1) a 250 po (tier 4).
+
+### Removido
+- Lista antiga de partes de monstro (couro, sangue grosso, adaga de osso etc.).
 
 ### Observação
-- Com os locais novos, o local de algumas missões do dia muda, e as que caírem na cidade passam a ter prazo de 1 dia; tipo, alvo, CD e recompensa continuam os mesmos.
+- Como o resgate passou a sortear item, as missões seguintes de cada dia mudam em relação à versão anterior.
+
+## [1.2.3] — 2026-12-11
+
+### Alterado
+- Cada contrato tem uma única linha curta em itálico: quem pediu e por quê, mais uma dica ligada ao tipo e à dificuldade (ex.: "Foi colher ervas para Orin e não retornou, provavelmente só se perdeu.").
+
+### Removido
+- Citações e assinaturas nos cartazes, as frases de ambientação por local e o aviso separado de dificuldade, para os cartazes ficarem menores.
+
+## [1.2.2] — 2026-12-11
+
+### Adicionado
+- Habitantes comuns também pedem serviços (Bram, o padeiro; Hilda, a lavadeira; Petra, a parteira; e outros). Nos tiers 1 a 3, cerca de metade dos contratos vem deles.
+- Missões dentro da cidade (subterrâneos da taverna, catacumbas, mansão esquecida, Poço dos Sussurros, becos da Pata do Dragão, armazéns da Espada Alta, esgotos e Praça Central) têm prazo de apenas 1 dia de tempo livre, mas pagam de acordo com a dificuldade.
+
+### Observação
 - A recompensa agora é calculada pela dificuldade (antes era pelo prazo, que tinha o mesmo valor), em `js/recompensas.js`.
+
+## [1.2.1] — 2026-12-11
+
+### Adicionado
+- Contratantes da Cidade Taverna do Dragão Dormente (NPCs do material da campanha), cada um só nos tipos de missão e tiers que combinam com ele (`js/dados_contratantes.js`).
+- Novos locais na cidade e arredores: subterrâneos da taverna, catacumbas sob a cidade, mansão esquecida da Pata do Dragão, Poço dos Sussurros, além do Portão Verde, rotas do Portão da Espada e Montanhas dos Sussurros.
+
+### Observação
+- Com os locais novos, o local de algumas missões do dia muda; tipo, alvo, CD e recompensa continuam os mesmos.
 
 ## [1.2] — 2026-12
 
