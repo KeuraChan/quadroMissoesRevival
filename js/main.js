@@ -108,7 +108,7 @@ function criarCartaz(missao, enfeite) {
     <dl>
       <dt>${info.onde}</dt><dd>${missao.local}</dd>
       <dt>Recompensa</dt><dd>${recompensa}</dd>
-      <dt>Prazo</dt><dd>${missao.dias} ${missao.dias === 1 ? "dia" : "dias"} de tempo livre${missao.naCidade ? " (dentro dos muros)" : ""}</dd>
+      <dt>Prazo</dt><dd>${missao.dias} ${missao.dias === 1 ? "dia" : "dias"} de tempo livre</dd>
     </dl>
     <p class="missao-teste"><strong>Prova:</strong> ${info.teste}</p>
     <div class="lacre" style="--giro: ${giroLacre}deg" aria-hidden="true">
