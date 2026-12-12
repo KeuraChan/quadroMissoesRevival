@@ -12,8 +12,10 @@
 //
 //  CÁLCULO (feito em calcularRecompensa, lá embaixo)
 //    1. Sorteia um valor base entre "min" e "max" do tipo da missão.
-//    2. Multiplica pelos dias de prazo × ESCALA_POR_DIA
-//       (missões de 1 dia não são multiplicadas).
+//    2. Multiplica pela dificuldade × ESCALA_POR_DIA
+//       (dificuldade 1 não é multiplicada). A dificuldade é o "tamanho"
+//       do serviço: fora da cidade ela também é o prazo em dias; dentro
+//       da cidade o prazo é sempre 1 dia, mas o pagamento segue a dificuldade.
 //    3. Multiplica pelo bônus do tier (BONUS_TIER).
 //    4. Arredonda para baixo.
 //    5. Se o tipo tiver item extra, sorteia um item da lista indicada.
@@ -44,8 +46,8 @@ export const RECOMPENSA_BASE = {
   coletar: { min: 5, max: 9, itemExtra: suprimentosAlquimia },
 };
 
-// Quanto cada dia de prazo multiplica o valor base.
-// Ex.: prazo de 6 dias → base × 6 × 0,9 = base × 5,4.
+// Quanto cada ponto de dificuldade multiplica o valor base.
+// Ex.: dificuldade 6 → base × 6 × 0,9 = base × 5,4.
 export const ESCALA_POR_DIA = 0.9;
 
 // Bônus por tier de dificuldade (1 = sem bônus, 1.3 = +30%).
@@ -61,7 +63,7 @@ export const BONUS_TIER = {
 // "rand" é o sorteador do dia (mesma semente para todos os jogadores).
 // Mantenha a ordem dos sorteios (primeiro o valor, depois o item):
 // trocar a ordem muda as missões do dia.
-export function calcularRecompensa(tipo, dias, tier, rand) {
+export function calcularRecompensa(tipo, dificuldade, tier, rand) {
   const base = RECOMPENSA_BASE[tipo];
 
   // 1. valor base sorteado entre min e max
@@ -72,8 +74,8 @@ export function calcularRecompensa(tipo, dias, tier, rand) {
     ? base.itemExtra[Math.floor(rand() * base.itemExtra.length)]
     : null;
 
-  // 2 e 3. multiplicadores de prazo e de tier
-  let modificador = dias === 1 ? 1 : dias * ESCALA_POR_DIA;
+  // 2 e 3. multiplicadores de dificuldade e de tier
+  let modificador = dificuldade === 1 ? 1 : dificuldade * ESCALA_POR_DIA;
   modificador *= BONUS_TIER[tier];
 
   // 4. arredonda para baixo

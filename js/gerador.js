@@ -18,7 +18,7 @@
 // =====================================================================
 
 import { alvos } from "./dados_alvos.js?v=1.2.1";
-import { locais } from "./dados_locais.js?v=1.2.1";
+import { locais, locaisNaCidade } from "./dados_locais.js?v=1.2.1";
 import { calcularRecompensa } from "./recompensas.js?v=1.2.1";
 
 // Sorteador com semente (mulberry32): a mesma semente sempre gera a
@@ -39,6 +39,7 @@ const TIPOS = ["resgatar", "matar", "coletar"];
 // Chance de cada dificuldade: quanto maior o peso, mais vezes ela aparece.
 // A CD mostrada no cartaz é dificuldade + 5, e o prazo em dias é igual
 // à dificuldade. Ex.: dificuldade 3 → CD 8, prazo de 3 dias.
+// Exceção: missões dentro da cidade (locaisNaCidade) duram sempre 1 dia.
 // Hoje: dificuldade 1 aparece 8 vezes mais que a 15 (peso 8 contra 1).
 const PESO_DIFICULDADE = {
   1: 8,
@@ -88,10 +89,13 @@ export function gerarMissao(rand) {
   const alvo = sortear(alvos[tipo][tier], rand);
   const local = sortear(locais, rand);
 
-  // Prazo em dias de tempo livre = dificuldade
-  const dias = dificuldade;
+  // Prazo em dias de tempo livre: dentro da cidade é sempre 1 dia;
+  // fora dela, igual à dificuldade.
+  const naCidade = locaisNaCidade.includes(local);
+  const dias = naCidade ? 1 : dificuldade;
 
-  const { ouro, recompensaExtra } = calcularRecompensa(tipo, dias, tier, rand);
+  // A recompensa segue a dificuldade, mesmo quando o prazo é curto
+  const { ouro, recompensaExtra } = calcularRecompensa(tipo, dificuldade, tier, rand);
 
   return {
     tipo,
@@ -100,6 +104,7 @@ export function gerarMissao(rand) {
     dificuldade,
     tier,
     dias,
+    naCidade,
     ouro,
     recompensaExtra,
   };

@@ -111,6 +111,26 @@ export const frasesLocal = {
     "O vento por lá carrega vozes que não são de ninguém.",
     "Missões do antigo conselho élfico passaram por estas trilhas.",
   ],
+  "nos becos da Pata do Dragão": [
+    "Os becos do distrito residencial são estreitos e mal iluminados.",
+    "Os vizinhos ouvem barulhos estranhos depois do toque de recolher.",
+    "Perto dali fica o túnel secreto que ninguém admite conhecer.",
+  ],
+  "nos armazéns da Espada Alta": [
+    "Caixas de aço e barris de cerveja empilhados até o teto.",
+    "Os mercadores do distrito querem tudo resolvido antes da feira.",
+    "Ratos, ladrões e contrabandistas adoram esses armazéns.",
+  ],
+  "nos esgotos da cidade": [
+    "O cheiro é ruim; o que vive lá embaixo é pior.",
+    "Os esgotos se ligam às catacumbas em algum ponto.",
+    "Leve tochas e um lenço para o nariz.",
+  ],
+  "na Praça Central": [
+    "Bem à sombra da Estátua do Dragão Caído.",
+    "Entre uma feira e outra, sempre há confusão na praça.",
+    "Todo mundo vê tudo na praça, e ninguém viu nada.",
+  ],
 };
 
 // Usada se um local novo for adicionado sem frase própria

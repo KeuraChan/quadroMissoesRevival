@@ -13,7 +13,7 @@
 import { mulberry32, gerarMissao } from "./gerador.js?v=1.2.1";
 import { VERSAO } from "./versao.js?v=1.2.1";
 import { frasesLocal, fraseLocalPadrao, frasesDificuldade } from "./dados_frases.js?v=1.2.1";
-import { contratantes } from "./dados_contratantes.js?v=1.2.1";
+import { contratantes, habitantes, motivosHabitantes } from "./dados_contratantes.js?v=1.2.1";
 import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2.1";
 
 // Como cada tipo aparece no cartaz e qual teste a regra off-game pede
@@ -42,16 +42,34 @@ const TIPOS = {
 };
 
 // Primeira letra maiúscula: "rato gigante" → "Rato gigante"
-// Escolhe quem pregou o contrato: alguém que tenha motivos para esse tipo
-// de missão e que costume aparecer nesse tier. Retorna null se ninguém servir.
+// Escolhe quem pregou o contrato:
+//  - nos tiers 1 a 3, em cerca de metade das vezes é um habitante comum;
+//  - senão, alguém da lista de contratantes que tenha motivos para esse
+//    tipo de missão e que costume aparecer nesse tier.
 function escolherContratante(missao, rand) {
+  let nome, titulo, motivo;
+
   const possiveis = contratantes.filter(
     (c) => c.motivos[missao.tipo] && c.tiers.includes(missao.tier)
   );
-  if (possiveis.length === 0) return null;
-  const c = sortear(possiveis, rand);
-  const motivo = sortear(c.motivos[missao.tipo], rand).replaceAll("{alvo}", missao.alvo);
-  return { nome: c.nome, titulo: c.titulo, motivo };
+  const usarHabitante = missao.tier <= 3 && rand() < 0.5;
+
+  if (usarHabitante || possiveis.length === 0) {
+    const h = sortear(habitantes, rand);
+    nome = h.nome;
+    titulo = h.titulo;
+    motivo = sortear(motivosHabitantes[missao.tipo], rand);
+  } else {
+    const c = sortear(possiveis, rand);
+    nome = c.nome;
+    titulo = c.titulo;
+    motivo = sortear(c.motivos[missao.tipo], rand);
+  }
+
+  return {
+    motivo: motivo.replaceAll("{alvo}", missao.alvo),
+    assinatura: titulo ? `${nome}, ${titulo}` : nome,
+  };
 }
 
 const capitalizar = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
@@ -96,13 +114,13 @@ function criarCartaz(missao, enfeite) {
     ${contratante ? `
     <blockquote class="missao-pedido">
       <p>“${contratante.motivo}”</p>
-      <cite>— ${contratante.nome}, ${contratante.titulo}</cite>
+      <cite>— ${contratante.assinatura}</cite>
     </blockquote>` : ""}
     <hr />
     <dl>
       <dt>${info.onde}</dt><dd>${missao.local}</dd>
       <dt>Recompensa</dt><dd>${recompensa}</dd>
-      <dt>Prazo</dt><dd>${missao.dias} ${missao.dias === 1 ? "dia" : "dias"} de tempo livre</dd>
+      <dt>Prazo</dt><dd>${missao.dias} ${missao.dias === 1 ? "dia" : "dias"} de tempo livre${missao.naCidade ? " (dentro dos muros)" : ""}</dd>
     </dl>
     <p class="missao-aviso faixa-${faixa}">${fraseDificuldade}</p>
     <p class="missao-teste"><strong>Prova:</strong> ${info.teste}</p>

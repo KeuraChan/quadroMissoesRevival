@@ -9,9 +9,12 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 - Contratantes da Cidade Taverna do Dragão Dormente: cada contrato mostra quem o pregou no quadro e o motivo, com assinatura (Amargo, Elkas Mareak, Drake, Goram, Harlan e Elian, Mara, Borin, Orin, Talia, Rurik, Ichi, Lyra, Miranda, Elysia, Kael, o Conselho do Céu Dourado, a guarda dos portões e os moradores da Pata do Dragão). Cada um aparece só nos tipos de missão e tiers que combinam com ele (`js/dados_contratantes.js`).
 - Novos locais na cidade e arredores: subterrâneos da taverna, catacumbas sob a cidade, mansão esquecida da Pata do Dragão, Poço dos Sussurros, além do Portão Verde, rotas do Portão da Espada e Montanhas dos Sussurros.
 - Mais frases: três por local (com referências aos boatos da cidade) e três avisos por tipo e tier.
+- Habitantes comuns também pregam contratos (Bram, Hilda, Wenna, Osric, Petra, Rosalina e outros, além de assinaturas anônimas). Nos tiers 1 a 3, cerca de metade dos contratos vem deles.
+- Missões dentro da cidade: subterrâneos da taverna, catacumbas, mansão esquecida, Poço dos Sussurros, becos da Pata do Dragão, armazéns da Espada Alta, esgotos e Praça Central. Elas têm prazo de apenas 1 dia de tempo livre ("dentro dos muros"), mas pagam de acordo com a dificuldade.
 
 ### Observação
-- Com os locais novos, o local de algumas missões do dia muda; tipo, alvo, CD e recompensa continuam os mesmos.
+- Com os locais novos, o local de algumas missões do dia muda, e as que caírem na cidade passam a ter prazo de 1 dia; tipo, alvo, CD e recompensa continuam os mesmos.
+- A recompensa agora é calculada pela dificuldade (antes era pelo prazo, que tinha o mesmo valor), em `js/recompensas.js`.
 
 ## [1.2] — 2026-12
 

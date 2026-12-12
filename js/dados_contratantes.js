@@ -307,3 +307,63 @@ export const contratantes = [
     },
   },
 ];
+
+// =====================================================================
+//  HABITANTES — gente comum da cidade
+// =====================================================================
+//  Moradores que também pregam contratos, sem tanta descrição.
+//  Aparecem em missões de tier 1 a 3 (em cerca de metade delas,
+//  no lugar de um dos contratantes acima).
+//  "titulo" é opcional: sem ele, o cartaz mostra só o nome.
+//  Os motivos são gerais e servem para qualquer habitante.
+// =====================================================================
+
+export const habitantes = [
+  { nome: "Bram", titulo: "padeiro" },
+  { nome: "Hilda", titulo: "lavadeira" },
+  { nome: "Tobias" },
+  { nome: "Wenna", titulo: "costureira" },
+  { nome: "Osric", titulo: "estivador da Espada Alta" },
+  { nome: "Marta" },
+  { nome: "Fennick", titulo: "aprendiz de escriba" },
+  { nome: "Ilse", titulo: "criadora de cabras" },
+  { nome: "Garrick" },
+  { nome: "Nell", titulo: "ajudante de cozinha" },
+  { nome: "Doran", titulo: "carroceiro" },
+  { nome: "Sabine" },
+  { nome: "Corwin", titulo: "sapateiro" },
+  { nome: "Petra", titulo: "parteira" },
+  { nome: "Aldo" },
+  { nome: "Yara", titulo: "vendedora de flores" },
+  { nome: "Thorvald", titulo: "mineiro aposentado" },
+  { nome: "Joaquim", titulo: "pescador" },
+  { nome: "Inês" },
+  { nome: "Rosalina", titulo: "dona de pensão" },
+  { nome: "Benedito", titulo: "sineiro" },
+  { nome: "Jory" },
+  { nome: "Uma mãe aflita" },
+  { nome: "Um vizinho preocupado" },
+  { nome: "Anônimo" },
+  { nome: "Assinado apenas com um X" },
+];
+
+export const motivosHabitantes = {
+  resgatar: [
+    "Por favor, ajudem. Não sei mais a quem recorrer.",
+    "Saiu de manhã e não voltou. Não é do feitio.",
+    "Pago o que tiver, só tragam de volta.",
+    "Já faz dois dias. A guarda não fez nada.",
+  ],
+  matar: [
+    "Não aguento mais esse barulho à noite.",
+    "Levou minhas galinhas. Todas.",
+    "Meus filhos têm medo de sair de casa.",
+    "Pago em moedas e numa boa refeição.",
+  ],
+  coletar: [
+    "Preciso de {alvo}. É para um remédio da minha mãe.",
+    "Quem trouxer {alvo} primeiro leva a recompensa.",
+    "Encomenda de {alvo}, entregar na Pata do Dragão.",
+    "Minha receita de família leva {alvo}.",
+  ],
+};
