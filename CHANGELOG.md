@@ -4,10 +4,6 @@ Todas as mudanças importantes do quadro ficam registradas aqui.
 A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
 
 ## [1.2.5] — 2026-12-12
-
-### Adicionado
-- README.md com explicação do site, como usar, como tudo é calculado, onde mudar cada coisa e o link do site no ar.
-
 ### Alterado
 - Itens que já existem no livro aparecem só pelo nome (ex.: "Fogo Alquímico"), sem descrição do efeito.
 - O prazo das missões na cidade aparece só como "1 dia de tempo livre", sem "dentro dos muros".
@@ -85,6 +81,3 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 - Pessoas a resgatar, criaturas a caçar e materiais a coletar agora dependem do tier: de ratos e ervas comuns no tier 1 até jovem dragão, emissário real e raiz de mandrágora no tier 4 (`js/dados_alvos.js`).
 - Recompensas em moedas maiores nas missões difíceis: +15% no tier 3 e +30% no tier 4.
 - Por causa do novo sorteio, as missões de cada dia são diferentes das da versão anterior.
-
-## [1.1 e anteriores]
-- Quadro com 9 missões diárias (Resgatar, Matar e Coletar), sorteadas pela data, com recompensas em po/pp e itens extras.
