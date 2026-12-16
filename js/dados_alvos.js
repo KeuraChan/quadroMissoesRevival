@@ -61,7 +61,7 @@ export const alvos = {
       "filha do barão",
       "arquimago desaparecido",
       "general capturado",
-      "príncipe exilado",
+      "filho da nobreza",
       "oráculo da montanha",
     ],
   },
