@@ -44,7 +44,7 @@ export const lootCaca = {
     ...x(3, "Veneno Básico"),
     ...x(2, "Antitoxina"),
     ...x(2, "Poção de Escalada"),
-    ...x(2, "Glândula de veneno da criatura (vende por 10 po)"),
+    ...x(2, "Glândula de veneno (vende por 10 po)"),
     ...x(1, "Pergaminho de Magia de 1º círculo"),
   ],
   3: [
@@ -55,7 +55,6 @@ export const lootCaca = {
     ...x(2, "Óleo Escorregadio"),
     ...x(2, "Pergaminho de Magia de 2º círculo"),
     ...x(1, "Poção de Força de Gigante da Colina"),
-    ...x(1, "Escamas da criatura (vende por 50 po)"),
   ],
   4: [
     ...x(3, "Poção de Cura Maior"),
@@ -65,7 +64,6 @@ export const lootCaca = {
     ...x(2, "Poção de Resistência"),
     ...x(1, "Poção de Invulnerabilidade"),
     ...x(1, "Elixir de Saúde"),
-    ...x(1, "Coração da criatura (vende por 100 po)"),
   ],
 };
 
