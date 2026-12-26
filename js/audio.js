@@ -14,8 +14,9 @@ try {
   if (salvo >= 0 && salvo <= 1) volumeMusica = salvo;
 } catch (e) {}
 
-// Volume dos efeitos (papel rasgando), bem mais baixo que a música
-const VOLUME_EFEITOS = 0.22;
+// Volume dos efeitos (papel rasgando) em relação ao da música: 0.63 = 63% dele.
+// Assim os efeitos sobem e descem junto com a barra de volume.
+const PROPORCAO_EFEITOS = 0.63;
 
 let musica = null;
 let idEntrada = null;
@@ -105,7 +106,8 @@ export function estaMudo() {
 let ctx = null;
 
 export function somArrancar() {
-  if (mudo) return;
+  const volumeEfeitos = volumeMusica * PROPORCAO_EFEITOS;
+  if (mudo || volumeEfeitos === 0) return;
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === "suspended") ctx.resume();
@@ -132,7 +134,7 @@ export function somArrancar() {
     filtro.frequency.exponentialRampToValueAtTime(4200, ctx.currentTime + dur);
 
     const ganho = ctx.createGain();
-    ganho.gain.value = VOLUME_EFEITOS;
+    ganho.gain.value = volumeEfeitos;
 
     // "pop" do prego saindo
     const prego = ctx.createOscillator();
@@ -140,7 +142,7 @@ export function somArrancar() {
     prego.type = "triangle";
     prego.frequency.setValueAtTime(900, ctx.currentTime);
     prego.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.06);
-    ganhoPrego.gain.setValueAtTime(VOLUME_EFEITOS * 0.3, ctx.currentTime);
+    ganhoPrego.gain.setValueAtTime(volumeEfeitos * 0.3, ctx.currentTime);
     ganhoPrego.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
 
     fonte.connect(filtro).connect(ganho).connect(ctx.destination);
