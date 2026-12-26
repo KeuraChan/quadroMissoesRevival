@@ -3,6 +3,17 @@
 Todas as mudanças importantes do quadro ficam registradas aqui.
 A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
 
+## [1.2.7] — 2026-12-26
+
+### Adicionado
+- Seis músicas novas no sorteio da taverna, em versão medieval: Bad Romance, Creep, Nothing Else Matters, I'm Not Okay, Pumped Up Kicks e Toxicity. Agora são oito no total.
+
+### Alterado
+- Recompensas de caça: "Glândula de veneno" com nome mais curto.
+
+### Removido
+- Escamas (tier 3) e coração (tier 4) da criatura das recompensas de caça.
+
 ## [1.2.6] — 2026-12-26
 
 ### Alterado
