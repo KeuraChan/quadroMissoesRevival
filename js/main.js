@@ -10,11 +10,11 @@
 //  ficam em TIPOS, logo abaixo.
 // =====================================================================
 
-import { mulberry32, gerarMissao } from "./gerador.js?v=1.2.5";
-import { VERSAO } from "./versao.js?v=1.2.5";
-import { dicas } from "./dados_frases.js?v=1.2.5";
-import { contratantes, habitantes, descricoesHabitantes } from "./dados_contratantes.js?v=1.2.5";
-import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2.5";
+import { mulberry32, gerarMissao } from "./gerador.js?v=1.2.6";
+import { VERSAO } from "./versao.js?v=1.2.6";
+import { dicas } from "./dados_frases.js?v=1.2.6";
+import { contratantes, habitantes, descricoesHabitantes } from "./dados_contratantes.js?v=1.2.6";
+import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2.6";
 
 // Como cada tipo aparece no cartaz e qual teste a regra off-game pede
 // Para cada tipo: título do contrato, rótulo do local e o teste das
@@ -295,7 +295,7 @@ window.onload = () => {
 
   document.getElementById("versao").textContent = `v${VERSAO}`;
 
-  // Botão ♪ (silenciar) e barra de volume da música
+  // Botão ♪ (silenciar) e barra de volume (música e efeitos)
   const btnSom = document.getElementById("btnSom");
   btnSom.addEventListener("click", () => {
     const mudo = alternarMudo();

@@ -3,6 +3,11 @@
 Todas as mudanças importantes do quadro ficam registradas aqui.
 A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
 
+## [1.2.6] — 2026-12-26
+
+### Alterado
+- O som de arrancar o cartaz acompanha a barra de volume da música: abaixou a música, abaixa o efeito; no zero, os dois ficam mudos.
+
 ## [1.2.5] — 2026-12-12
 ### Alterado
 - Itens que já existem no livro aparecem só pelo nome (ex.: "Fogo Alquímico"), sem descrição do efeito.
