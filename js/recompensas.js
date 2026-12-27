@@ -13,14 +13,13 @@
 //  CÁLCULO (feito em calcularRecompensa, lá embaixo)
 //    1. Sorteia um valor base entre "min" e "max" do tipo da missão.
 //    2. Multiplica pelo prazo em dias × ESCALA_POR_DIA (prazo de 1 dia
-//       não é multiplicado). Fora da cidade o prazo é igual à dificuldade;
-//       dentro da cidade é sempre 1 dia, então paga como serviço de 1 dia.
+//       não é multiplicado). O prazo é igual à
+//       dificuldade em qualquer local, dentro ou fora da cidade.
 //    3. Multiplica pelo bônus do tier (BONUS_TIER).
 //    4. Arredonda para baixo.
 //    5. Se o tipo tiver item extra, sorteia um item da lista indicada.
 //
 //  TABELA DE REFERÊNCIA (valores atuais, do menor ao maior possível)
-//  Vale para missões fora da cidade. Na cidade, use sempre a linha da CD 6.
 //    CD  6 (tier 1) | resgate: 2 po a 3 po 9 pp       | caça: 1 po a 1 po 9 pp         | coleta: 5 pp a 9 pp
 //    CD  9 (tier 1) | resgate: 7 po 2 pp a 14 po      | caça: 3 po 6 pp a 6 po 8 pp    | coleta: 1 po 8 pp a 3 po 2 pp
 //    CD 10 (tier 2) | resgate: 9 po a 17 po 5 pp      | caça: 4 po 5 pp a 8 po 5 pp    | coleta: 2 po 2 pp a 4 po
@@ -36,7 +35,7 @@
 //  (ou tirá-lo) muda o sorteio das missões seguintes daquele dia.
 // =====================================================================
 
-import { lootCaca, lootResgate, suprimentosAlquimia } from "./dados_loot.js?v=1.2.9";
+import { lootCaca, lootResgate, suprimentosAlquimia } from "./dados_loot.js?v=1.2.10";
 
 // Valor base de cada tipo de missão, em pp (o sorteio inclui min e max).
 // itemExtra: lista de dados_loot.js de onde sai o item bônus, ou null para nenhum.
