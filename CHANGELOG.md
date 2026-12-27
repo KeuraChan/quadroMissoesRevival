@@ -8,6 +8,7 @@ A versão atual também aparece no canto inferior direito do site (definida em `
 ### Alterado
 - Missões dentro e fora da cidade seguem a mesma regra: o prazo em dias é igual à dificuldade, e a recompensa acompanha. Só as missões de CD 6 duram 1 dia, em qualquer local.
 - Os locais da cidade voltam a aparecer em todos os tiers.
+- README com as fórmulas de CD, prazo e recompensa e uma tabela completa por CD.
 
 ### Removido
 - Lista `locaisNaCidade` e o limite de tier para missões na cidade, criados para a regra antiga.

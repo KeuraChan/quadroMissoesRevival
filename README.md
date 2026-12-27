@@ -36,30 +36,62 @@ Cada cartaz mostra:
 ### Sorteio do dia
 A data vira uma semente (DDMMAAAA, ex.: 12122026). Essa semente alimenta um sorteador fixo (mulberry32), que gera sempre a mesma sequência de missões para aquele dia. Detalhes visuais (texto, inclinação, tamanho do cartaz) usam um sorteador separado, então mexer neles não muda as missões.
 
-### Dificuldade, CD e tiers
-A dificuldade vai de 1 a 15 e a **CD é dificuldade + 5** (CD 6 a 20). Dificuldades baixas aparecem mais (pesos em `js/gerador.js`).
+### Dificuldade e CD
+Cada missão sorteia uma **dificuldade** de 1 a 15. Tudo o mais sai dela:
 
-| Tier | CD | Chance aproximada |
-|---|---|---|
-| 1 | 6–9 | 46% |
-| 2 | 10–13 | 30% |
-| 3 | 14–17 | 16% |
-| 4 | 18–20 | 8% |
+- **CD = dificuldade + 5** (CD 6 a 20)
+- **Prazo em dias = dificuldade** (1 a 15 dias de tempo livre)
+- **Recompensa** cresce com o prazo e com o tier
 
-O tier define os alvos possíveis (inimigos, plantas e pessoas mais perigosos ou raros nos tiers altos), os itens extras e um bônus na recompensa.
+Dificuldades baixas têm peso maior no sorteio, então aparecem mais. A chance de cada uma é o peso dela dividido pela soma dos pesos (61). Os pesos ficam em `PESO_DIFICULDADE`, em `js/gerador.js`.
+
+### Tiers
+
+| Tier | CD | Chance aproximada | Bônus no dinheiro |
+|---|---|---|---|
+| 1 | 6–9 | 46% | nenhum |
+| 2 | 10–13 | 30% | nenhum |
+| 3 | 14–17 | 16% | +15% |
+| 4 | 18–20 | 8% | +30% |
+
+O tier também define os alvos possíveis (inimigos, plantas e pessoas mais perigosos ou raros nos tiers altos) e os itens extras de caça e resgate.
 
 ### Prazo
-O prazo é contado em dias de tempo livre e é igual à dificuldade. O local não muda o prazo: missões dentro e fora da cidade seguem a mesma regra.
+O prazo é igual à dificuldade, em qualquer local: missões dentro e fora da cidade seguem a mesma regra. Só as missões de CD 6 duram 1 dia.
 
 ### Recompensa em moedas
-Valores em peças de prata (10 pp = 1 po):
+A conta é feita em peças de prata (10 pp = 1 po) e arredondada para baixo:
 
-1. Sorteia um valor base pelo tipo: resgate 20–39 pp, caça 10–19 pp, coleta 5–9 pp.
-2. Multiplica pelo prazo em dias × 0,9 (prazo de 1 dia não multiplica).
-3. Multiplica pelo bônus do tier: tier 3 +15%, tier 4 +30%.
-4. Arredonda para baixo.
+**valor = base do tipo × multiplicador do prazo × bônus do tier**
 
-Exemplos: uma caça de CD 6 paga de 1 po a 1 po 9 pp; um resgate de CD 20 paga de 35 a 68 po. A tabela completa está no topo de `js/recompensas.js`.
+- **Base do tipo** (sorteada): resgate 20 a 39 pp, caça 10 a 19 pp, coleta 5 a 9 pp. No mesmo prazo, o resgate sempre paga mais que a caça, e a caça mais que a coleta.
+- **Multiplicador do prazo:** dias × 0,9. Com prazo de 1 dia, o multiplicador é 1.
+- **Bônus do tier:** × 1 nos tiers 1 e 2, × 1,15 no tier 3 e × 1,3 no tier 4.
+
+Exemplo: um resgate de CD 17 tem dificuldade 12, prazo de 12 dias e tier 3. Com base 20, paga 20 × (12 × 0,9) × 1,15 = 248 pp, ou seja, **24 po, 8 pp**.
+
+### Tabela completa
+Menor e maior pagamento em moedas para cada CD, sem contar o item extra:
+
+| CD | Tier | Prazo | Chance | Resgate | Caça | Coleta |
+|---|---|---|---|---|---|---|
+| 6 | 1 | 1 dia | 13,1% | 2 po a 3 po, 9 pp | 1 po a 1 po, 9 pp | 5 pp a 9 pp |
+| 7 | 1 | 2 dias | 13,1% | 3 po, 6 pp a 7 po | 1 po, 8 pp a 3 po, 4 pp | 9 pp a 1 po, 6 pp |
+| 8 | 1 | 3 dias | 9,8% | 5 po, 4 pp a 10 po, 5 pp | 2 po, 7 pp a 5 po, 1 pp | 1 po, 3 pp a 2 po, 4 pp |
+| 9 | 1 | 4 dias | 9,8% | 7 po, 2 pp a 14 po | 3 po, 6 pp a 6 po, 8 pp | 1 po, 8 pp a 3 po, 2 pp |
+| 10 | 2 | 5 dias | 8,2% | 9 po a 17 po, 5 pp | 4 po, 5 pp a 8 po, 5 pp | 2 po, 2 pp a 4 po |
+| 11 | 2 | 6 dias | 8,2% | 10 po, 8 pp a 21 po | 5 po, 4 pp a 10 po, 2 pp | 2 po, 7 pp a 4 po, 8 pp |
+| 12 | 2 | 7 dias | 6,6% | 12 po, 6 pp a 24 po, 5 pp | 6 po, 3 pp a 11 po, 9 pp | 3 po, 1 pp a 5 po, 6 pp |
+| 13 | 2 | 8 dias | 6,6% | 14 po, 4 pp a 28 po | 7 po, 2 pp a 13 po, 6 pp | 3 po, 6 pp a 6 po, 4 pp |
+| 14 | 3 | 9 dias | 4,9% | 18 po, 6 pp a 36 po, 3 pp | 9 po, 3 pp a 17 po, 6 pp | 4 po, 6 pp a 8 po, 3 pp |
+| 15 | 3 | 10 dias | 4,9% | 20 po, 7 pp a 40 po, 3 pp | 10 po, 3 pp a 19 po, 6 pp | 5 po, 1 pp a 9 po, 3 pp |
+| 16 | 3 | 11 dias | 3,3% | 22 po, 7 pp a 44 po, 4 pp | 11 po, 3 pp a 21 po, 6 pp | 5 po, 6 pp a 10 po, 2 pp |
+| 17 | 3 | 12 dias | 3,3% | 24 po, 8 pp a 48 po, 4 pp | 12 po, 4 pp a 23 po, 5 pp | 6 po, 2 pp a 11 po, 1 pp |
+| 18 | 4 | 13 dias | 3,3% | 30 po, 4 pp a 59 po, 3 pp | 15 po, 2 pp a 28 po, 8 pp | 7 po, 6 pp a 13 po, 6 pp |
+| 19 | 4 | 14 dias | 3,3% | 32 po, 7 pp a 63 po, 8 pp | 16 po, 3 pp a 31 po, 1 pp | 8 po, 1 pp a 14 po, 7 pp |
+| 20 | 4 | 15 dias | 1,6% | 35 po, 1 pp a 68 po, 4 pp | 17 po, 5 pp a 33 po, 3 pp | 8 po, 7 pp a 15 po, 7 pp |
+
+Para mudar os valores, edite `RECOMPENSA_BASE`, `ESCALA_POR_DIA` e `BONUS_TIER` em `js/recompensas.js` (e atualize esta tabela).
 
 ### Itens extras
 - **Caça:** sempre traz um item útil do livro (Poção de Cura, Antitoxina, Fogo Alquímico, venenos, pergaminhos...) ou uma parte de monstro com valor de venda. Itens melhores nos tiers altos.
