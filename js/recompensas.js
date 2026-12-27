@@ -12,15 +12,15 @@
 //
 //  CÁLCULO (feito em calcularRecompensa, lá embaixo)
 //    1. Sorteia um valor base entre "min" e "max" do tipo da missão.
-//    2. Multiplica pela dificuldade × ESCALA_POR_DIA
-//       (dificuldade 1 não é multiplicada). A dificuldade é o "tamanho"
-//       do serviço: fora da cidade ela também é o prazo em dias; dentro
-//       da cidade o prazo é sempre 1 dia, mas o pagamento segue a dificuldade.
+//    2. Multiplica pelo prazo em dias × ESCALA_POR_DIA (prazo de 1 dia
+//       não é multiplicado). Fora da cidade o prazo é igual à dificuldade;
+//       dentro da cidade é sempre 1 dia, então paga como serviço de 1 dia.
 //    3. Multiplica pelo bônus do tier (BONUS_TIER).
 //    4. Arredonda para baixo.
 //    5. Se o tipo tiver item extra, sorteia um item da lista indicada.
 //
 //  TABELA DE REFERÊNCIA (valores atuais, do menor ao maior possível)
+//  Vale para missões fora da cidade. Na cidade, use sempre a linha da CD 6.
 //    CD  6 (tier 1) | resgate: 2 po a 3 po 9 pp       | caça: 1 po a 1 po 9 pp         | coleta: 5 pp a 9 pp
 //    CD  9 (tier 1) | resgate: 7 po 2 pp a 14 po      | caça: 3 po 6 pp a 6 po 8 pp    | coleta: 1 po 8 pp a 3 po 2 pp
 //    CD 10 (tier 2) | resgate: 9 po a 17 po 5 pp      | caça: 4 po 5 pp a 8 po 5 pp    | coleta: 2 po 2 pp a 4 po
@@ -36,7 +36,7 @@
 //  (ou tirá-lo) muda o sorteio das missões seguintes daquele dia.
 // =====================================================================
 
-import { lootCaca, lootResgate, suprimentosAlquimia } from "./dados_loot.js?v=1.2.8";
+import { lootCaca, lootResgate, suprimentosAlquimia } from "./dados_loot.js?v=1.2.9";
 
 // Valor base de cada tipo de missão, em pp (o sorteio inclui min e max).
 // itemExtra: lista de dados_loot.js de onde sai o item bônus, ou null para nenhum.
@@ -48,8 +48,8 @@ export const RECOMPENSA_BASE = {
   coletar: { min: 5, max: 9, itemExtra: suprimentosAlquimia },
 };
 
-// Quanto cada ponto de dificuldade multiplica o valor base.
-// Ex.: dificuldade 6 → base × 6 × 0,9 = base × 5,4.
+// Quanto cada dia de prazo multiplica o valor base.
+// Ex.: prazo de 6 dias → base × 6 × 0,9 = base × 5,4.
 export const ESCALA_POR_DIA = 0.9;
 
 // Bônus por tier de dificuldade (1 = sem bônus, 1.3 = +30%).
@@ -65,7 +65,7 @@ export const BONUS_TIER = {
 // "rand" é o sorteador do dia (mesma semente para todos os jogadores).
 // Mantenha a ordem dos sorteios (primeiro o valor, depois o item):
 // trocar a ordem muda as missões do dia.
-export function calcularRecompensa(tipo, dificuldade, tier, rand) {
+export function calcularRecompensa(tipo, dias, tier, rand) {
   const base = RECOMPENSA_BASE[tipo];
 
   // 1. valor base sorteado entre min e max
@@ -81,8 +81,8 @@ export function calcularRecompensa(tipo, dificuldade, tier, rand) {
     if (chance >= 1 || rand() < chance) recompensaExtra = item;
   }
 
-  // 2 e 3. multiplicadores de dificuldade e de tier
-  let modificador = dificuldade === 1 ? 1 : dificuldade * ESCALA_POR_DIA;
+  // 2 e 3. multiplicadores de prazo e de tier
+  let modificador = dias === 1 ? 1 : dias * ESCALA_POR_DIA;
   modificador *= BONUS_TIER[tier];
 
   // 4. arredonda para baixo

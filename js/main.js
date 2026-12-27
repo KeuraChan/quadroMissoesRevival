@@ -10,11 +10,11 @@
 //  ficam em TIPOS, logo abaixo.
 // =====================================================================
 
-import { mulberry32, gerarMissao } from "./gerador.js?v=1.2.8";
-import { VERSAO } from "./versao.js?v=1.2.8";
-import { dicas } from "./dados_frases.js?v=1.2.8";
-import { contratantes, habitantes, descricoesHabitantes } from "./dados_contratantes.js?v=1.2.8";
-import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2.8";
+import { mulberry32, gerarMissao } from "./gerador.js?v=1.2.9";
+import { VERSAO } from "./versao.js?v=1.2.9";
+import { dicas } from "./dados_frases.js?v=1.2.9";
+import { contratantes, habitantes, descricoesHabitantes } from "./dados_contratantes.js?v=1.2.9";
+import { iniciarMusica, alternarMudo, somArrancar, obterVolume, definirVolume } from "./audio.js?v=1.2.9";
 
 // Como cada tipo aparece no cartaz e qual teste a regra off-game pede
 // Para cada tipo: título do contrato, rótulo do local e o teste das
