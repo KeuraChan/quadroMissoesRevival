@@ -15,12 +15,11 @@
 //    - itens extras (loot) .......... js/dados_loot.js
 //    - dinheiro e bônus ............. js/recompensas.js
 //    - chance de cada dificuldade ... PESO_DIFICULDADE, abaixo
-//    - missões dentro da cidade ..... TIER_MAXIMO_NA_CIDADE, abaixo
 // =====================================================================
 
-import { alvos } from "./dados_alvos.js?v=1.2.9";
-import { locais, locaisNaCidade } from "./dados_locais.js?v=1.2.9";
-import { calcularRecompensa } from "./recompensas.js?v=1.2.9";
+import { alvos } from "./dados_alvos.js?v=1.2.10";
+import { locais } from "./dados_locais.js?v=1.2.10";
+import { calcularRecompensa } from "./recompensas.js?v=1.2.10";
 
 // Sorteador com semente (mulberry32): a mesma semente sempre gera a
 // mesma sequência de números entre 0 e 1. Não precisa mexer aqui.
@@ -40,8 +39,7 @@ const TIPOS = ["resgatar", "matar", "coletar"];
 // Chance de cada dificuldade: quanto maior o peso, mais vezes ela aparece.
 // A CD mostrada no cartaz é dificuldade + 5, e o prazo em dias é igual
 // à dificuldade. Ex.: dificuldade 3 → CD 8, prazo de 3 dias.
-// Exceção: missões dentro da cidade (locaisNaCidade) duram sempre 1 dia
-// e só aparecem até o tier definido em TIER_MAXIMO_NA_CIDADE.
+// O local não interfere: vale igual dentro e fora da cidade.
 // Hoje: dificuldade 1 aparece 8 vezes mais que a 15 (peso 8 contra 1).
 const PESO_DIFICULDADE = {
   1: 8,
@@ -76,14 +74,6 @@ export function tierDaDificuldade(dificuldade) {
   return 4;
 }
 
-// Até qual tier as missões podem acontecer dentro da cidade. Como lá o
-// prazo é de só 1 dia, os serviços difíceis (e bem pagos) ficam fora dos
-// muros. Hoje: só tier 1 (CD 6–9). Use 4 para liberar todos os tiers.
-const TIER_MAXIMO_NA_CIDADE = 1;
-
-// Locais fora da cidade, usados nos tiers acima do limite.
-const locaisForaDaCidade = locais.filter((l) => !locaisNaCidade.includes(l));
-
 // Sorteia um item de uma lista.
 const sortear = (lista, rand) => lista[Math.floor(rand() * lista.length)];
 
@@ -97,12 +87,10 @@ export function gerarMissao(rand) {
   const tier = tierDaDificuldade(dificuldade);
 
   const alvo = sortear(alvos[tipo][tier], rand);
-  const local = sortear(tier <= TIER_MAXIMO_NA_CIDADE ? locais : locaisForaDaCidade, rand);
+  const local = sortear(locais, rand);
 
-  // Prazo em dias de tempo livre: dentro da cidade é sempre 1 dia;
-  // fora dela, igual à dificuldade.
-  const naCidade = locaisNaCidade.includes(local);
-  const dias = naCidade ? 1 : dificuldade;
+  // Prazo em dias de tempo livre: igual à dificuldade, em qualquer local
+  const dias = dificuldade;
 
   // O dinheiro segue o prazo: quem gasta mais dias recebe mais
   const { ouro, recompensaExtra } = calcularRecompensa(tipo, dias, tier, rand);
@@ -114,7 +102,6 @@ export function gerarMissao(rand) {
     dificuldade,
     tier,
     dias,
-    naCidade,
     ouro,
     recompensaExtra,
   };
