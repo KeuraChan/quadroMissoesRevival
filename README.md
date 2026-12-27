@@ -49,13 +49,13 @@ A dificuldade vai de 1 a 15 e a **CD é dificuldade + 5** (CD 6 a 20). Dificulda
 O tier define os alvos possíveis (inimigos, plantas e pessoas mais perigosos ou raros nos tiers altos), os itens extras e um bônus na recompensa.
 
 ### Prazo
-O prazo é contado em dias de tempo livre e é igual à dificuldade. Missões dentro da cidade (esgotos, catacumbas, becos, Praça Central etc.) duram sempre **1 dia**.
+O prazo é contado em dias de tempo livre e é igual à dificuldade. Missões dentro da cidade (esgotos, catacumbas, becos, Praça Central etc.) duram sempre **1 dia** e só aparecem no tier 1 (CD 6 a 9).
 
 ### Recompensa em moedas
 Valores em peças de prata (10 pp = 1 po):
 
 1. Sorteia um valor base pelo tipo: resgate 20–39 pp, caça 10–19 pp, coleta 5–9 pp.
-2. Multiplica por dificuldade × 0,9 (dificuldade 1 não multiplica).
+2. Multiplica pelo prazo em dias × 0,9 (prazo de 1 dia não multiplica). Por isso as missões na cidade pagam como serviço de 1 dia.
 3. Multiplica pelo bônus do tier: tier 3 +15%, tier 4 +30%.
 4. Arredonda para baixo.
 

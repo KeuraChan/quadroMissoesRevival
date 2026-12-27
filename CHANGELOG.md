@@ -3,6 +3,15 @@
 Todas as mudanças importantes do quadro ficam registradas aqui.
 A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
 
+## [1.2.9] — 2026-12-27
+
+### Alterado
+- Missões dentro da cidade continuam com prazo de 1 dia, mas só aparecem no tier 1 (CD 6 a 9). Serviços mais difíceis acontecem sempre fora dos muros, com prazo maior.
+- O dinheiro da recompensa segue o prazo em dias, e não mais a dificuldade. Fora da cidade nada muda, porque os dois valores são iguais; na cidade, a missão paga como serviço de 1 dia.
+
+### Observação
+- Nas missões do dia, tipo, alvo, CD e item extra continuam os mesmos; mudam alguns locais e, com eles, o prazo e o pagamento.
+
 ## [1.2.8] — 2026-12-26
 
 ### Removido

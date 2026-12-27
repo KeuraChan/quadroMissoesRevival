@@ -34,7 +34,8 @@ export const locais = [
 ];
 
 // Locais que ficam DENTRO dos muros da cidade.
-// Missões nesses lugares têm prazo de apenas 1 dia de tempo livre.
+// Missões nesses lugares têm prazo de apenas 1 dia de tempo livre, pagam
+// como serviço de 1 dia e só aparecem no tier 1 (ver js/gerador.js).
 // Ao criar um local novo dentro da cidade, coloque-o nas duas listas.
 export const locaisNaCidade = [
   "nos subterrâneos da taverna",
