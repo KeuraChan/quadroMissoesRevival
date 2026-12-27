@@ -3,6 +3,11 @@
 Todas as mudanças importantes do quadro ficam registradas aqui.
 A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
 
+## [1.2.8] — 2026-12-26
+
+### Removido
+- Bad Romance saiu do sorteio da taverna, que fica com sete músicas.
+
 ## [1.2.7] — 2026-12-26
 
 ### Adicionado

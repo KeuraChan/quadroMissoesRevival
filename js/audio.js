@@ -4,7 +4,6 @@
 const MUSICAS = [
   "music/kaazoom-embers-on-the-flagstone-full-version-medieval-tavern-rpg-music-616112.mp3",
   "music/turning_pages-pure-tavern-not-lo-fi-483972.mp3",
-  "music/Bad Romance (Bardcore Medieval Style Cover).mp3",
   "music/Creep (Bardcore Medieval Style with Vocals).mp3",
   "music/Metallica - Nothing Else Matters - Medieval Style - Bardcore.mp3",
   "music/My Chemical Romance - I'm Not Okay (I Promise) [Medieval Style Cover Bardcore].mp3",
