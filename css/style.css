@@ -336,6 +336,36 @@ body.entrando .quadro {
   text-shadow: 0 2px 4px #000;
 }
 
+/* plaquinha que leva ao quadro oficial da campanha */
+.btn-oficial {
+  display: inline-block;
+  margin: 14px 0 12px;
+  padding: 10px 24px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1rem, 3.4vw, 1.15rem);
+  color: var(--tinta);
+  text-decoration: none;
+  background: linear-gradient(#ffe2a0, #d9a54a);
+  border: 2px solid #6b4a12;
+  border-radius: 6px;
+  box-shadow: 0 4px 0 #6b4a12, 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+.btn-oficial:hover,
+.btn-oficial:focus-visible {
+  background: linear-gradient(#fff0c8, #e8b860);
+}
+
+.btn-oficial:focus-visible {
+  outline: 3px solid var(--ouro-claro);
+  outline-offset: 4px;
+}
+
+.btn-oficial:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #6b4a12, 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
 /* ---------- cartazes de missão ---------- */
 
 /* cartazes com tamanhos naturais: cada um com sua largura e a altura do próprio texto */

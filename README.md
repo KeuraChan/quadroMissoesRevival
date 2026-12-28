@@ -10,6 +10,7 @@ Quadro de contratos da Guilda para a campanha **Revival Chronicles**. Todo dia o
 2. Leia os cartazes. Clique em um deles para arrancá-lo do quadro e ver o contrato de perto. Clique em **Devolver ao quadro** (ou clique fora do cartaz, ou aperte Esc) para colocá-lo de volta.
 3. Ajuste ou silencie a música e os efeitos sonoros no controle do canto inferior esquerdo. O volume fica salvo no navegador.
 4. A versão atual aparece no canto inferior direito e leva ao [registro de mudanças](CHANGELOG.md).
+5. O botão **Quadro de Missões Oficiais**, no topo, leva às [missões realizadas durante a campanha](https://keurachan.github.io/quadro-missoes-aedrim/), na mesma página.
 
 As missões mudam à meia-noite e são **as mesmas para todos os jogadores** no mesmo dia, então o mestre e o grupo veem o mesmo quadro.
 
