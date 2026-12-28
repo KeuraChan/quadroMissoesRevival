@@ -3,6 +3,11 @@
 Todas as mudanças importantes do quadro ficam registradas aqui.
 A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
 
+## [1.2.11] — 2026-12-28
+
+### Adicionado
+- Botão "Quadro de Missões Oficiais" no topo do quadro, que leva às missões realizadas durante a campanha. Abre na mesma página.
+
 ## [1.2.10] — 2026-12-27
 
 ### Alterado

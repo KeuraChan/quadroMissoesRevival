@@ -17,9 +17,9 @@
 //    - chance de cada dificuldade ... PESO_DIFICULDADE, abaixo
 // =====================================================================
 
-import { alvos } from "./dados_alvos.js?v=1.2.10";
-import { locais } from "./dados_locais.js?v=1.2.10";
-import { calcularRecompensa } from "./recompensas.js?v=1.2.10";
+import { alvos } from "./dados_alvos.js?v=1.2.11";
+import { locais } from "./dados_locais.js?v=1.2.11";
+import { calcularRecompensa } from "./recompensas.js?v=1.2.11";
 
 // Sorteador com semente (mulberry32): a mesma semente sempre gera a
 // mesma sequência de números entre 0 e 1. Não precisa mexer aqui.
