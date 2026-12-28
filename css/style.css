@@ -246,17 +246,43 @@ body.na-taverna {
    ========================================================= */
 
 .quadro {
+  /* moldura: laterais mais largas que o topo e a base, como na arte original */
+  --moldura: clamp(14px, 2.9vw, 43px);
+  --moldura-topo: calc(var(--moldura) * 0.6);
+  --moldura-base: calc(var(--moldura) * 0.7);
+  /* no celular as tábuas não encolhem abaixo de 760px de largura */
+  --largura-madeira: max(100%, 760px);
   min-height: 100vh;
-  padding: clamp(16px, 3vw, 40px) clamp(12px, 3vw, 40px) 70px;
-  /* madeira que rola junto com a página: a imagem se repete para baixo
-     (o arquivo -tile é a madeira + a mesma madeira espelhada, unidas por
-     uma junta de tábua, para não aparecer emenda) */
-  background: url("../img/wooden-background-tile.jpg") top center / 100% auto repeat-y, var(--madeira);
+  padding: clamp(16px, 3vw, 40px) clamp(10px, 3vw, 40px) 70px;
+  border-style: solid;
+  border-width: var(--moldura-topo) var(--moldura) var(--moldura-base);
+  border-image: url("../img/quadro-moldura.webp") 24 42 27 43 stretch;
+  /* madeira que rola junto com a página: o dragão pintado aparece uma vez,
+     no centro do quadro, e as tábuas lisas se repetem para cima e para baixo.
+     As duas imagens têm o mesmo tamanho, para as juntas das tábuas baterem. */
+  background:
+    url("../img/quadro-dragao.jpg") center / var(--largura-madeira) auto no-repeat padding-box,
+    url("../img/quadro-tabuas.jpg") center / var(--largura-madeira) auto repeat-y padding-box,
+    var(--madeira);
+  /* sombra da moldura sobre as tábuas */
+  box-shadow: inset 0 0 22px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* plaqueta dourada "R. C." na base da moldura */
+.quadro::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--moldura-base) * -1);
+  width: calc(var(--moldura-base) * 2.6);
+  aspect-ratio: 324 / 132;
+  transform: translateX(-50%);
+  background: url("../img/quadro-plaqueta.png") center / 100% 100% no-repeat;
 }
 
 /* ---------- sequência de entrada ----------
-   Enquanto as portas abrem, o quadro aparece pequeno, pendurado numa
-   moldura escura, com o salão da taverna desfocado atrás. Depois a
+   Enquanto as portas abrem, o quadro aparece pequeno, pendurado
+   na parede, com o salão da taverna desfocado atrás. Depois a
    visão aproxima (zoom) até o quadro ocupar a tela. */
 
 /* salão da taverna ao fundo, bem desfocado (img/bg tavern.jpg) */
@@ -274,17 +300,12 @@ body.na-taverna {
   transform-origin: 50% 50vh;
 }
 
-/* moldura escura: só aparece enquanto o quadro está pequeno;
-   com o zoom completo ela fica fora da tela */
+/* sombra do quadro na parede, enquanto ele está pequeno */
 body.na-taverna .quadro,
 body.entrando .quadro {
   box-shadow:
-    0 0 0 16px #1c0e05,
-    0 0 0 20px #5a3d1c,
-    0 0 0 38px #2a1608,
-    0 0 0 40px #120802,
-    0 40px 90px 50px rgba(0, 0, 0, 0.75),
-    inset 0 0 60px rgba(0, 0, 0, 0.6);
+    0 40px 90px 30px rgba(0, 0, 0, 0.75),
+    inset 0 0 22px 6px rgba(0, 0, 0, 0.6);
 }
 
 body.na-taverna .quadro {
@@ -387,20 +408,17 @@ body.entrando .quadro {
   flex: 0 1 var(--largura);
   width: var(--largura);
   margin-top: var(--desnivel);
-  padding: 30px 20px 20px;
+  padding: 42px 28px 20px;
   color: var(--tinta);
-  /* papel envelhecido feito só com CSS */
+  /* folha antiga de bordas rasgadas (img/papel-antigo.webp), esticada no
+     tamanho do cartaz, com a marca d'água da guilda bem fraca por cima */
   background:
-    /* marca d'água: símbolo da guilda bem fraco no fundo do papel */
     url("../img/selo-guilda-marca.png") center 55% / 70% auto no-repeat,
-    radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.35), transparent 45%),
-    radial-gradient(ellipse at 80% 90%, rgba(110, 70, 20, 0.25), transparent 50%),
-    radial-gradient(ellipse at center, transparent 60%, rgba(110, 70, 20, 0.45) 100%),
-    var(--papel);
-  border-radius: 3px 6px 4px 5px;
-  box-shadow: 0 10px 8px -2px rgba(0, 0, 0, 0.75);
+    url("../img/papel-antigo.webp") center / 100% 100% no-repeat;
+  /* drop-shadow acompanha o rasgado da folha (box-shadow faria um retângulo) */
+  filter: drop-shadow(0 8px 5px rgba(0, 0, 0, 0.7));
   transform: rotate(var(--inclinacao));
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
 }
 
 .missao {
@@ -421,7 +439,7 @@ body.entrando .quadro {
 .missao::before {
   content: "";
   position: absolute;
-  top: 8px;
+  top: 20px;
   left: 50%;
   width: 14px;
   height: 14px;
@@ -434,14 +452,14 @@ body.entrando .quadro {
 @media (hover: hover) {
   .missao:hover {
     transform: rotate(0deg) translateY(-4px);
-    box-shadow: 0 20px 14px 4px rgba(0, 0, 0, 0.7);
+    filter: drop-shadow(0 16px 10px rgba(0, 0, 0, 0.7));
     z-index: 1;
   }
 }
 
 .missao-tipo {
   margin: 0;
-  padding: 0 24px;
+  padding: 0 6px;
   font-family: var(--fonte-caps);
   font-size: 0.95rem;
   letter-spacing: 0.2em;
@@ -536,7 +554,7 @@ body.entrando .quadro {
 .missao,
 .missao.missao-destaque {
   /* espaço para o lacre, que fica pendurado na borda de baixo sem cobrir o texto */
-  padding-bottom: 46px;
+  padding-bottom: 54px;
   margin-bottom: 14px;
 }
 
@@ -628,7 +646,7 @@ body.entrando .quadro {
   cursor: default;
   margin-top: 0;
   transform: none;
-  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.8);
+  filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.8));
 }
 
 .destaque-fechar {
@@ -759,7 +777,7 @@ body.com-destaque {
   }
 
   .missao {
-    padding: 28px 16px 46px;
+    padding: 42px 26px 54px;
   }
 
   .missao-titulo {

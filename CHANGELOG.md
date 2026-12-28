@@ -3,6 +3,15 @@
 Todas as mudanças importantes do quadro ficam registradas aqui.
 A versão atual também aparece no canto inferior direito do site (definida em `js/versao.js`).
 
+## [1.2.12] — 2026-12-28
+
+### Alterado
+- Quadro com nova textura: tábuas de madeira com o dragão da guilda pintado no centro, moldura e plaqueta dourada "R. C.".
+- Papéis das missões com nova textura de folha antiga, com bordas rasgadas e sombra que acompanha o rasgado.
+
+### Removido
+- Imagem de madeira antiga (`img/wooden-background-tile.jpg`), que não é mais usada.
+
 ## [1.2.11] — 2026-12-28
 
 ### Adicionado
